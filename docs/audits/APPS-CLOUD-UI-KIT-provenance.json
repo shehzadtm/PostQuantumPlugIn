@@ -6,9 +6,9 @@
       "folder": "audit-targets/apps-cloud-ui-kit (relative to C:/customer data/PostQuantumPlugin)"
     }
   ],
-  "review_date": "5 December 2026 Asia/Dubai",
+  "review_date": "5 December 2026 20:15 Asia/Dubai (fresh scan)",
   "environment": "Local Windows source review; Linux GitHub Actions validates plugin fixtures and report generation.",
-  "checks": "Static source/metadata review and ADF evidence collection; 284 evidence records, no XML parse issues. Plugin fixture results are separate from application runtime testing.",
-  "test_evidence": "Source: audit-results/extra-sources/adf-ui-kit-040-evidence.json; plugin regression evidence: https://github.com/shehzadtm/PostQuantumPlugIn/actions/runs/47535204388 ; report validation: https://github.com/shehzadtm/PostQuantumPlugIn/actions/runs/47535204252 (version 0.4.0 baseline).",
+  "checks": "Fresh rules-v4 scan: 179 files, zero crypto-pattern matches, two overlength lines skipped. ADF collector: 284 records, zero parse issues. Four manual finding evidence records revalidated; no fixes applied.",
+  "test_evidence": "reports/ui-kit-audit-041-r002/scanner/findings.json and adf-evidence.json (workspace-relative). Remote master verified at the reviewed commit. Plugin regression tests are separate from application testing.",
   "runtime_status": "Not deployed or runtime-tested on ADF/WebLogic. Authentication/authorization enforcement, database access and PQ TLS negotiation remain unverified."
 }
