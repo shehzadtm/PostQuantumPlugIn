@@ -4,6 +4,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 const root=process.cwd(), script=path.resolve('plugins/pqc-migrator/skills/pqc-audit/scripts/pqc.mjs');
+fs.mkdirSync(path.resolve('test-output'),{recursive:true});
 const dir=fs.mkdtempSync(path.resolve('test-output/run-')), results=[];
 const run=(args)=>spawnSync(process.execPath,args,{encoding:'utf8',timeout:60000,env:{...process.env,GIT_CEILING_DIRECTORIES:dir}});
 const load=p=>JSON.parse(fs.readFileSync(path.join(p,'pqc-audit/findings.json'),'utf8'));
