@@ -1,4 +1,4 @@
-# Oracle ADF Post-Quantum Cryptography & Security Auditor 0.4.0
+# CSS Oracle ADF Post-Quantum Cryptography & Security Auditor 0.4.0
 
 Adapted from areai51/PQC-Migrator commit c93218fbfd4508892523ea25a5992f56503ed3e3. The original licence and scanner attribution are retained. This repository contains the adapted plugin and synthetic test fixtures.
 

@@ -1,10 +1,10 @@
 {
   "name": "pqc-migrator",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Oracle ADF post-quantum cryptography readiness, security auditing, supervised correction planning and evidence-backed reports.",
   "skills": "./skills/",
   "interface": {
-    "displayName": "Oracle ADF Post-Quantum Cryptography & Security Auditor",
+    "displayName": "CSS Oracle ADF Post-Quantum Cryptography & Security Auditor",
     "shortDescription": "Audit ADF crypto and security; plan fixes and report evidence.",
     "category": "Productivity",
     "defaultPrompt": [
