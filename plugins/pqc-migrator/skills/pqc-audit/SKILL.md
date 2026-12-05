@@ -22,3 +22,5 @@ Validate: node "<skill-dir>/scripts/pqc.mjs" validate "<target-repo>" [--task T-
 Waivers use .pqc-waivers.json in the target: array entries contain rule, path, reason, optional match, and expires (YYYY-MM-DD). Establish false positives from evidence. Accepted risk requires authorization and expiry. Never waive merely to turn validation green.
 
 For Oracle WebCenter, ADF or WebLogic 12.2.1.4 on Java 8, read references/oracle-12c.md before triage. Apply its version and deployment evidence gates.
+
+For a Word report, use sibling pqc-report after completing the full analyst report. Formatting must preserve all findings and content.

@@ -34,3 +34,7 @@ Run `node tests/run-all.mjs` in the supplied Codespace. See docs/CODESPACES.md a
 ## Oracle 12c audit profile (0.1.1)
 
 Targets WebCenter/ADF/WebLogic 12.2.1.4 with Java 8 for audit planning. Read docs/ORACLE-AUDIT-STATUS.md before interpreting results. Run `node tests/oracle-audit.mjs` for synthetic static checks. CI also executes Java 8 fixtures; no live Oracle deployment has been tested.
+
+## FMW report appearance in version 0.2.0
+
+Use `pqc-report` to format a complete audit in the supplied FMW RCA visual style. This is appearance only: no findings, counts, evidence, caveats or recommendations may be suppressed. It preserves the complete Markdown report and produces a Word file plus a content-integrity record. See plugins/pqc-migrator/assets/REPORT-FORMAT.md. Word formatting requires Python 3.9+ and lxml; scanning still requires only Node. Render and inspect every page before presenting a Word report as visually verified.

@@ -14,3 +14,5 @@ Make scoped changes preserving required peer compatibility and data formats. Pla
 Retry failed changes at most three times, record blockers and continue independent tasks. Revert only your own failed changes. Do not rescan to erase the baseline, rename literals to evade detection, or waive accepted risk without authorization and expiry. Production key rotation, history rewriting, publishing and pushes need authorization for those actions.
 
 Finish with full application tests and full scanner validation. Report fixed, waived, open and blocked items separately, failures and external checks outstanding. Validator-updated checkboxes can include waivers; checked does not always mean remediated. Never claim quantum safety solely from passing validation.
+
+When a Word remediation report is requested, use sibling pqc-report and preserve all fixed, waived, open and blocked items and validation limits.

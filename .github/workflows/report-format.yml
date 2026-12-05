@@ -1,0 +1,43 @@
+name: Report format and content integrity
+on:
+  push:
+    branches: ['codex/**', main]
+    paths:
+      - 'plugins/pqc-migrator/scripts/format_report.py'
+      - 'plugins/pqc-migrator/assets/**'
+      - 'tests/report-format.test.py'
+      - 'docs/audits/ORACLE-SAMPLE-REVIEW.md'
+      - '.github/workflows/report-format.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install isolated report QA dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libreoffice-writer poppler-utils python3-lxml fonts-crosextra-carlito
+      - name: Verify lossless content mapping
+        run: /usr/bin/python3 tests/report-format.test.py
+      - name: Format the complete audit without shortening
+        run: |
+          /usr/bin/python3 plugins/pqc-migrator/scripts/format_report.py docs/audits/ORACLE-SAMPLE-REVIEW.md --output test-output/report/r001 --case-id PQC-ORACLE-001 --revision r001 --date "5 December 2026 Asia Dubai" --subject "Oracle Middleware" --detail "Sample Review" --environment "Public sample audit"
+      - name: Render reference and final document
+        run: |
+          mkdir -p test-output/report/reference-render test-output/report/final-render
+          libreoffice -env:UserInstallation=file:///tmp/pqc-reference-profile --headless --convert-to pdf --outdir test-output/report/reference-render plugins/pqc-migrator/assets/rca-reference.docx
+          libreoffice -env:UserInstallation=file:///tmp/pqc-final-profile --headless --convert-to pdf --outdir test-output/report/final-render test-output/report/r001/PQC_Audit_Report.docx
+          pdftoppm -r 120 -png test-output/report/reference-render/rca-reference.pdf test-output/report/reference-render/page
+          pdftoppm -r 120 -png test-output/report/final-render/PQC_Audit_Report.pdf test-output/report/final-render/page
+          pdftotext -layout test-output/report/final-render/PQC_Audit_Report.pdf test-output/report/final-render/rendered-text.txt
+          fc-match 'Oracle Sans' > test-output/report/font-resolution.txt
+          fc-match 'Arial' >> test-output/report/font-resolution.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-format-evidence
+          path: test-output/report/
