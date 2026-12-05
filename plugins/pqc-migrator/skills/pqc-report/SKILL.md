@@ -1,6 +1,6 @@
 ---
 name: pqc-report
-description: Format an existing complete PQC audit or remediation report as a Word document using the table-based ADF review layout, preserving all content and evidence.
+description: Format an existing complete PQC audit or remediation report as a Word document using the generic CSS table-based review layout, preserving all content and evidence.
 ---
 
 # PQC report presentation
@@ -44,3 +44,9 @@ Pass --provenance <provenance.json> to tabulate_findings.py. The object has sour
 The distribution includes tests/ and language-samples/ for reproducible synthetic checks. These repository-level fixtures are distinct from the installed plugin's test/ suite and from external application runtime verification.
 
 For a Git URL audit, preserve the original user-supplied URL (including /tree/<branch> and any requested subdirectory) as sources[].original_url in report provenance. Display it first as Original Git URL (primary source), followed by the verified commit and Local scan folder (secondary). Keep sources[].repository as the canonical repository root for commit-pinned file/line links. Never substitute the clone path for the original URL or invent a branch. If only local files were supplied, explicitly mark the Git URL as not provided. Redact authentication tokens if present in a supplied URL.
+
+## Reusable review knowledge and offline mode
+
+Read ../pqc-audit/references/review-and-corrections.md for interpretation, cross-layer tracing, correction acceptance and offline/online reference handling. This is bundled guidance, not automated whole-program authorization analysis. Honor plugin-only requests without browsing.
+
+For a local-only lexical scan, scripts/scanner_report.py at plugin root converts findings.json, report.md and tasks.md into complete generic CSS tables without claiming manual or runtime validation. Run python <plugin-root>/scripts/scanner_report.py <scan-output> --source <input-root> --output <new-report-dir> --title <title>, then format Audit.md with format_report.py. Git repository reviews continue to use tabulate_findings.py with original URL and pinned revision. Both routes use the same neutral template.

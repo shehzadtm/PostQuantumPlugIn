@@ -47,3 +47,7 @@ Never infer backend authorization from disabled controls, role redirects or a fl
 ## Extension ambiguity
 
 EDI schema values can match cipher names: DES enumerations in FOD are not evidence of cipher use. Keep raw matches and document adjudication. JDeveloper .trigger, .package and .package_body files can be PL/SQL with comment-prefixed metadata rather than XML; structural parse failures must be disclosed and routed to SQL review.
+
+## Spring/Payara follow-up (saved 0.4.2 review)
+
+The reviewed LoginServlet constructs an authenticated token and writes SecurityContext after a literal credential comparison. Trace authentication-provider invocation, context persistence and session strategy rather than treating a token object as proof of successful authentication. The configured provider may be bypassed by the custom servlet. CSRF configuration and session handling require state-changing request tests. Dependency version alone does not prove exploit prerequisites or target certification. The pinned audit remains in docs/audits/ADF-SPRING-SECURITY-042.md in the distribution.

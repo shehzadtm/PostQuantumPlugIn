@@ -1,0 +1,34 @@
+name: Generic crypto and report release gates
+on:
+  push:
+    branches: ['codex/**', main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y libreoffice-writer poppler-utils python3-lxml libssl-dev pkg-config
+      - name: Scanner, correction and report tests
+        run: |
+          mkdir -p test-output
+          node --test plugins/pqc-migrator/test/*.test.mjs > test-output/rules5.txt
+          /usr/bin/python3 tests/generic-report.test.py
+          cargo test --manifest-path language-samples/rust/control/Cargo.toml > test-output/rust-runtime.txt 2>&1
+      - name: Generate and render the generic CSS report using public synthetic fixtures
+        run: |
+          node plugins/pqc-migrator/skills/pqc-audit/scripts/pqc.mjs scan plugins/pqc-migrator/test/fixtures/practices --out "$GITHUB_WORKSPACE/test-output/generic-scan" --scope test
+          /usr/bin/python3 plugins/pqc-migrator/scripts/scanner_report.py test-output/generic-scan --source plugins/pqc-migrator/test/fixtures/practices --output test-output/generic-report --title 'Java and Rust Cryptography Review - Synthetic Fixtures'
+          /usr/bin/python3 plugins/pqc-migrator/scripts/format_report.py test-output/generic-report/Audit.md --output test-output/generic-word --case-id GENERIC-050 --revision r001 --date '6 December 2026' --subject 'Java and Rust' --detail 'Synthetic regression fixtures' --environment 'Static patterns and separate fixture tests'
+          mkdir -p test-output/generic-render
+          libreoffice -env:UserInstallation=file:///tmp/pqc050 --headless --convert-to pdf --outdir test-output/generic-render test-output/generic-word/PQC_Audit_Report.docx
+          pdftoppm -r 100 -png test-output/generic-render/PQC_Audit_Report.pdf test-output/generic-render/page
+          pdftotext -layout test-output/generic-render/PQC_Audit_Report.pdf test-output/generic-render/text.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: generic-050-evidence
+          path: test-output/

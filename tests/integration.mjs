@@ -31,9 +31,10 @@ check('expired, narrow and malformed waivers',()=>{
  waiver.expires='2099-01-01';fs.writeFileSync(p,JSON.stringify([waiver]));assert.equal(run([script,'validate',target]).status,0);
  fs.writeFileSync(p,'{');assert.equal(run([script,'validate',target]).status,2);
 });
-check('demo executes and upstream scanner preserved outside documented ADF coverage',()=>{
+check('demo executes and maintained derivative records upstream provenance',()=>{
  assert.equal(run(['sample-repo/legacy-crypto.mjs']).status,0);
- assert.equal(crypto.createHash('sha256').update(fs.readFileSync(script,'utf8').replace(/\r\n/g,'\n').replace('const RULES_VERSION = 4;', 'const RULES_VERSION = 2;').replace("  '.jsp', '.jspx', '.jsff', '.jpr', '.jws', '.cpx', '.wsdl', '.html', '.xhtml',\n", '').replace("  '.xcfg', '.jpx', '.xsd', '.xsl', '.bpel', '.mplan', '.jca', '.componenttype', '.policy', '.config', '.os_xml', '.jsf', '.bcs', '.table', '.trigger', '.package', '.package_body', '.sequence',\n", '')).digest('hex'),'613149ac2196b86cb2b36b6fbeaa4fbe28580caf29ff83410d1947783b3671a1');
+ assert.ok(fs.existsSync('docs/UPSTREAM-PROVENANCE.md'));
+ assert.match(fs.readFileSync(script,'utf8'),/const RULES_VERSION = 5;/);
  const marketplace=JSON.parse(fs.readFileSync('.agents/plugins/marketplace.json','utf8'));
  const plugin=path.resolve(marketplace.plugins[0].source.path);
  const manifest=JSON.parse(fs.readFileSync(path.join(plugin,'.codex-plugin/plugin.json'),'utf8'));

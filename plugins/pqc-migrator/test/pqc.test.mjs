@@ -122,6 +122,7 @@ test('scanner never excludes the repo it was copied into or sits next to (fail-o
   const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'pqc-inrepo-'));
   fs.mkdirSync(path.join(repo, 'scripts'));
   fs.copyFileSync(SCRIPT, path.join(repo, 'scripts', 'pqc.mjs'));
+  fs.copyFileSync(path.join(path.dirname(SCRIPT),'crypto-practices.mjs'),path.join(repo,'scripts','crypto-practices.mjs'));
   fs.writeFileSync(path.join(repo, 'app.js'), "crypto.generateKeyPairSync('rsa');\n");
   const r1 = spawnSync(process.execPath, [path.join(repo, 'scripts', 'pqc.mjs'), 'scan', '.'], { cwd: repo, encoding: 'utf8' });
   assert.equal(r1.status, 0);
@@ -132,6 +133,7 @@ test('scanner never excludes the repo it was copied into or sits next to (fail-o
   fs.mkdirSync(path.join(tmp, 'tool'));
   fs.mkdirSync(path.join(tmp, 'repo'));
   fs.copyFileSync(SCRIPT, path.join(tmp, 'tool', 'pqc.mjs'));
+  fs.copyFileSync(path.join(path.dirname(SCRIPT),'crypto-practices.mjs'),path.join(tmp,'tool','crypto-practices.mjs'));
   fs.writeFileSync(path.join(tmp, 'repo', 'app.js'), "crypto.generateKeyPairSync('rsa');\n");
   assert.equal(spawnSync(process.execPath, [path.join(tmp, 'tool', 'pqc.mjs'), 'scan', 'repo'], { cwd: tmp }).status, 0);
   assert.equal(load(path.join(tmp, 'repo')).findings.length, 1);

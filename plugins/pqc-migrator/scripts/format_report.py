@@ -127,7 +127,7 @@ def generate(source,output,template,case_id,revision,date,subject="Repository As
     doc=E.fromstring(parts['word/document.xml']);body=doc.find(q('body'));old=list(body)
     cover=[copy.deepcopy(x) for x in old[:10]];sect=copy.deepcopy(old[-1])
     pbody=old[35]; headings={1:old[34],2:old[34],3:old[36]};table=old[38]
-    cover_values=['ADF Security Review',subject,detail,'ADF Post-Quantum Cryptography and Security Auditor','Technical assessment',date+'   Version '+revision+'   Case '+case_id]
+    cover_values=['Cryptography & Security Review',subject,detail,'CSS Post-Quantum Cryptography and Security Auditor','Technical assessment',date+'   Version '+revision+'   Case '+case_id]
     for p,s in zip(cover,cover_values):set_text(p,s)
     set_text(cover[9],'Draft and unreviewed')
     for x in list(body):body.remove(x)

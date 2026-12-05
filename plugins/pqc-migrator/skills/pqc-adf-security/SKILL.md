@@ -29,3 +29,7 @@ An audit authorizes correction proposals, not application edits. If remediation 
 For an ADF application's demonstrated deployment or cryptographic dependencies, read references/deployment-crypto-review.md. This remains an ADF audit; do not expand into unrelated product assessments. The collector also records allowlisted ADF context parameters and SQL Java call-spec candidates. These are evidence aids, not effective deployment or grant verification.
 
 Maintain references/source-register.json and source-register.md as the ADF source provenance record. Record original and resolved URLs, review scope/date, exact repository commit or document version, adopted contribution, limitations and test evidence. Keep prior records and append history events. A registered URL does not mean the complete document or repository was audited. Use the user's scope when admitting sources; do not import unrelated guidance. Never copy sample keys, credential values, third-party JARs or full manuals into the plugin.
+
+## Reusable review knowledge and offline mode
+
+Read ../pqc-audit/references/review-and-corrections.md for interpretation, cross-layer tracing, correction acceptance and offline/online reference handling. This is bundled guidance, not automated whole-program authorization analysis. Honor plugin-only requests without browsing.

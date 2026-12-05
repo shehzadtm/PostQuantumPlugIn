@@ -4,6 +4,15 @@
 // from real API usage per ecosystem, plus false-positive traps seen in real repositories.
 
 export const CASES = [
+  ['new/practices.java', 'Cipher.getInstance("AES/ECB/PKCS5Padding");', ['symmetric-ecb']],
+  ['new/practices.java', 'Cipher.getInstance("RSA/ECB/PKCS1Padding");', ['rsa','rsa-pkcs1-encryption']],
+  ['new/practices.rs', 'let key = Rsa::generate(1024)?;', ['rsa','rsa-small-modulus']],
+  ['new/practices.rs', 'const KEY: &[u8; 8] = b"DemoOnly";', ['hardcoded-crypto-key']],
+  ['new/practices.rs', 'const STATIC_ZERO_IV: &[u8; 16] = &[0u8; 16];', []],
+  ['new/practices.rs', 'let c = Cipher::aes_256_cbc();', []],
+  ['new/practices.rs', 'ctx.encrypt_init(Some(c), Some(key), Some(STATIC_ZERO_IV))?;', ['static-cbc-iv']],
+  ['new/practices.rs', 'let c = Cipher::aes_256_gcm();', []],
+  ['new/practices.rs', 'ctx.encrypt_init(Some(c), Some(key), Some(STATIC_ZERO_IV))?;', ['static-gcm-nonce']],
   // --- JavaScript / TypeScript (Node, WebCrypto, libs) ---------------------------------------
   ['src/node.js', "const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });", ['rsa']],
   ['src/node.js', 'const enc = crypto.publicEncrypt({ key: pub, padding: crypto.constants.RSA_PKCS1_OAEP_PADDING }, buf);', ['rsa']],

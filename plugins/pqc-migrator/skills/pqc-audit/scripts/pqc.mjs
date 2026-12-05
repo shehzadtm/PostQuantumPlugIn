@@ -12,9 +12,10 @@ import path from 'node:path';
 import { X509Certificate, createPublicKey } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { practiceRules, inspectPractices } from './crypto-practices.mjs';
 
 // Bump when detection changes, so validate can tell "newly detectable" from "regression".
-const RULES_VERSION = 4;
+const RULES_VERSION = 5;
 
 // ---------------------------------------------------------------------------
 // Rules. Severity reflects quantum exposure:
@@ -93,6 +94,7 @@ function runtimeWithoutPq(text, base) {
 }
 
 const RULES = [
+  ...practiceRules,
   {
     id: 'private-key', severity: 'critical', category: 'artifact', scanComments: true,
     title: 'Private key material committed',
@@ -202,7 +204,7 @@ const RULES = [
   {
     id: 'legacy-cipher', severity: 'high', category: 'symmetric',
     title: 'Broken classical cipher (DES / 3DES / RC4 / RC2 / Blowfish)',
-    re: /\b(?:3DES|DESede|DES_EDE3?|RC4|RC2|ARCFOUR|Blowfish|rc4|arcfour|blowfish|bf-cbc)\b|TripleDES|\bdes(?:-ede3?)?-(?:cbc|ecb|cfb|ofb)\b|(?<![A-Za-z0-9])des_ede3?|(?<![A-Za-z0-9])DES(?:[-_/](?:CBC|ECB|EDE3?))?(?![A-Za-z])|\bdes\.New|_WITH_(?:3DES|DES|DES40|RC4|RC2|IDEA)_/,
+    re: /\b(?:3DES|DESede|DES_EDE3?|RC4|RC2|ARCFOUR|Blowfish|rc4|arcfour|blowfish|bf-cbc)\b|TripleDES|\bdes(?:-ede3?)?-(?:cbc|ecb|cfb|ofb)\b|\bdes_(?:ecb|cbc|cfb|ofb)\s*\(|(?<![A-Za-z0-9])des_ede3?|(?<![A-Za-z0-9])DES(?:[-_/](?:CBC|ECB|EDE3?))?(?![A-Za-z])|\bdes\.New|_WITH_(?:3DES|DES|DES40|RC4|RC2|IDEA)_/,
     fix: 'Replace with AES-256-GCM or ChaCha20-Poly1305.',
   },
   {
@@ -224,6 +226,20 @@ const RULES = [
     fix: 'Plan migration to a library with ML-KEM/ML-DSA support (OpenSSL 3.5+, Node.js crypto 24.7+, @noble/post-quantum, Go crypto/mlkem + CIRCL, pyca/cryptography 48+, .NET 10, Bouncy Castle / JDK 24+, RustCrypto ml-kem/ml-dsa or aws-lc-rs). pycrypto is unmaintained: replace it now.',
   },
 ];
+
+// Curated derivative advice overrides upstream runtime/research assertions. Provider
+// support is verified separately against the target, never inferred from a match.
+const kemAdvice = 'Classify key establishment and data lifetime. Plan a supported standardized ML-KEM or hybrid protocol, with peer/provider interoperability and downgrade tests. ML-KEM encapsulates a key; it does not replace bulk encryption. Verify target-version support; do not invent a combiner or assume TLS 1.3 proves PQ negotiation.';
+const sigAdvice = 'Classify signing and verification separately from encryption. Plan supported ML-DSA or SLH-DSA integration with all verifiers, key lifecycle and compatibility tests. Do not blindly replace a key type in an existing protocol.';
+for (const rule of RULES) {
+  if (['dh','ecdh','x25519'].includes(rule.id)) rule.fix=kemAdvice;
+  if (['rsa','ec-curve'].includes(rule.id)) rule.fix='Classical public-key cryptography is quantum-exposed. Determine the actual operation first. '+kemAdvice+' '+sigAdvice;
+  if (['ecdsa','eddsa','dsa','jwt-classical','pq-draft'].includes(rule.id)) rule.fix=sigAdvice;
+  if (['kyber-draft','pq-nonhybrid'].includes(rule.id)) rule.fix='Check the exact standard and protocol, including whether this is a TLS group or an application algorithm. '+kemAdvice;
+  if (rule.id==='runtime-no-pq') {rule.title='Runtime version requires PQ provider and negotiation verification (heuristic)';rule.fix='Inventory the actual TLS provider, termination point, provider build and enabled groups. Verify support in target-version vendor documentation and capture a real handshake. A source runtime version is a review trigger, not proof that deployed traffic lacks PQ protection.';}
+  if (rule.id==='classical-crypto-lib') rule.fix='Inventory the exact library version, provider capabilities and actual operations. Plan supported PQ integration and compatibility tests; a package name alone does not establish all capabilities or production use. Verify current maintenance and support before selecting a replacement.';
+  if (rule.id==='cloud-tls-policy') rule.fix='Verify the deployed load-balancer policy and peer negotiation against current vendor documentation. Select a supported hybrid PQ policy when available and test fallback behavior. A policy name match is not a handshake result.';
+}
 
 // Committed certificates / public keys: the key algorithm is read with node:crypto.
 const CERT_BLOCK_RE = /-----BEGIN (CERTIFICATE|PUBLIC KEY)-----[\s\S]*?-----END \1-----/g;
@@ -267,11 +283,12 @@ function die(msg) {
 
 function parseArgs(argv) {
   const [cmd, ...rest] = argv;
-  const opts = { cmd, root: '.', out: 'pqc-audit', task: null };
+  const opts = { cmd, root: '.', out: 'pqc-audit', task: null, scope: 'auto' };
   for (let i = 0; i < rest.length; i++) {
     const a = rest[i];
     if (a === '--out') opts.out = rest[++i];
     else if (a === '--task') opts.task = rest[++i];
+    else if (a === '--scope') opts.scope = rest[++i];
     else if (a.startsWith('--')) die(`unknown option ${a}`);
     else opts.root = a;
   }
@@ -279,6 +296,7 @@ function parseArgs(argv) {
     die('usage: pqc.mjs scan|validate [repo] [--out pqc-audit] [--task T-001]');
   }
   opts.root = path.resolve(opts.root);
+  if (!['auto','code','test'].includes(opts.scope)) die('--scope must be auto, code or test');
   if (!fs.statSync(opts.root, { throwIfNoEntry: false })?.isDirectory()) die(`not a directory: ${opts.root}`);
   if (!opts.out) die('--out needs a directory');
   opts.outAbs = path.resolve(opts.root, opts.out);
@@ -389,13 +407,13 @@ function pemHasKeyBody(lines, i) {
   return body >= PEM_BODY_MIN;
 }
 
-function scan(root, excludeAbs) {
+function scan(root, excludeAbs, requestedScope = 'auto') {
   const findings = [];
   const stats = { scanned: 0, tooLarge: [], longLines: 0 };
   for (const rel of listFiles(root, excludeAbs)) {
     const ext = path.posix.extname(rel).toLowerCase();
     const base = path.posix.basename(rel);
-    const scope = TEST_PATH_RE.test(rel) ? 'test' : 'code';
+    const scope = requestedScope === 'auto' ? (TEST_PATH_RE.test(rel) ? 'test' : 'code') : requestedScope;
     if (KEYSTORE_EXT.has(ext)) {
       findings.push({ rule: 'private-key', file: rel, line: 0, scope, context: `keystore file (${ext})`, src: '' });
       continue;
@@ -411,6 +429,7 @@ function scan(root, excludeAbs) {
     stats.scanned++;
     const content = buf.toString('utf8');
     const lines = content.split(/\r?\n/);
+    const practices = inspectPractices(content);
     lines.forEach((text, i) => {
       if (text.length > MAX_LINE) { stats.longLines++; return; }
       const comment = COMMENT_RE.test(text);
@@ -418,7 +437,7 @@ function scan(root, excludeAbs) {
       const disableList = DISABLE_LIST_RE.test(text);
       const hybrid = HYBRID_GROUP_RE.test(text);
       const noSuites = SUITE_HINT_RE.test(text) ? text.replace(SUITE_RE, ' ') : text;
-      const hit = new Set();
+      const hit = new Set(practices.hits.get(i) || []);
       for (const rule of RULES) {
         if (rule.id === 'private-key') {
           if (rule.re.test(text) && (text.includes('PuTTY-User-Key-File') || pemHasKeyBody(lines, i))) hit.add(rule.id);
@@ -431,7 +450,7 @@ function scan(root, excludeAbs) {
       }
       for (const rule of RULES) {
         if (!hit.has(rule.id) || rule.suppressedBy?.some((r) => hit.has(r))) continue;
-        findings.push({ rule: rule.id, file: rel, line: i + 1, scope, context: redact(text.trim()), src: text });
+        findings.push({ rule: rule.id, file: rel, line: i + 1, scope, context: redact(practices.safe(text.trim(), i)), src: text });
       }
     });
     if (content.includes('-----BEGIN CERTIFICATE-----') || content.includes('-----BEGIN PUBLIC KEY-----')) {
@@ -532,7 +551,7 @@ function reportMd(meta, findings, tasks, waived, stats) {
     L.push(`| ${s} | ${n('code')} | ${n('test')} |`);
   }
   L.push('', 'Severity meaning: **critical** committed private keys · **high** Shor-breakable key exchange/encryption — exposed to *harvest-now, decrypt-later* today — TLS that cannot negotiate PQ key exchange, and broken classical ciphers · **medium** classical signatures (must migrate before a cryptographically relevant quantum computer exists), SSL/TLS 1.0/1.1, SHA-1/MD5, pre-standard PQ, runtimes without default hybrid TLS · **low** Grover-weakened symmetric sizes, non-hybrid ML-KEM.', '');
-  L.push('Scope **test/example** = the path looks like tests, fixtures, examples or docs. Those tasks are listed after code tasks of the same severity; confirm and waive them by path rather than editing test vectors.', '');
+  L.push('Scope **test/example** = the path looks like tests, fixtures, examples or docs, or --scope test was explicitly selected. Those tasks are listed after code tasks of the same severity; confirm and waive them by path rather than editing test vectors.', '');
   L.push('## Cryptographic inventory', '', '| Rule | Category | Severity | Occurrences |', '|---|---|---|---|');
   for (const r of RULES) if (byRule[r.id]) L.push(`| ${r.title} (\`${r.id}\`) | ${r.category} | ${r.severity} | ${byRule[r.id]} |`);
   L.push('', '## Coverage', '',
@@ -554,12 +573,10 @@ function reportMd(meta, findings, tasks, waived, stats) {
     L.push('');
   }
   L.push('## References', '',
-    '- NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA); NIST IR 8547 (transition away from quantum-vulnerable RSA/ECC; disallowed by 2035)',
-    '- RFC 9964: ML-DSA for JOSE and COSE',
-    '- Cloudflare PQC: https://developers.cloudflare.com/ssl/post-quantum-cryptography/',
-    '- Quantum algorithms for module lattices (asymptotic; not practical for ML-KEM/ML-DSA parameters — use hybrids + SLH-DSA for long-lived roots): https://github.com/anthropics/formal-math/tree/main/lattices',
-    '- ONCD/NSA/CISA joint statement (2026-12-02) and EO 14412: ' +
-      'https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities', '');
+    '- Bundled guidance snapshot: skills/pqc-audit/references/crypto-sources.json and review-and-corrections.md. Online currency and target provider support have not been verified by this scan.',
+    '- NIST FIPS 203 (ML-KEM): https://csrc.nist.gov/pubs/fips/203/final',
+    '- OWASP Cryptographic Storage: https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html',
+    '- CBC modes and IV requirements: https://csrc.nist.gov/pubs/sp/800/38/a/final', '');
   return L.join('\n');
 }
 
@@ -586,6 +603,8 @@ function selfExcludes(root, outAbs) {
   const ex = [];
   if (isWithin(outAbs, root)) ex.push(outAbs);
   if (isWithin(script, root)) ex.push(script);
+  const companion = path.join(path.dirname(script), 'crypto-practices.mjs');
+  if (isWithin(companion, root)) ex.push(companion);
   // Skip the installed skill folder only when it really is one and sits strictly inside the repo;
   // never exclude the repo itself (fail-open: zero findings, validate PASS).
   if (isWithin(skillDir, root) && fs.existsSync(path.join(skillDir, 'SKILL.md'))) ex.push(skillDir);
@@ -600,7 +619,7 @@ function scriptRelFrom(root) {
 
 function cmdScan(opts) {
   const waivers = loadWaivers(opts.root);
-  const { findings: all, stats } = scan(opts.root, selfExcludes(opts.root, opts.outAbs));
+  const { findings: all, stats } = scan(opts.root, selfExcludes(opts.root, opts.outAbs), opts.scope);
   const waived = [];
   const findings = [];
   for (const f of all) {
@@ -608,10 +627,10 @@ function cmdScan(opts) {
     if (w) waived.push({ f, w }); else findings.push(f);
   }
   const tasks = buildTasks(findings);
-  const meta = { root: opts.root, date: new Date().toISOString(), version: 1, rulesVersion: RULES_VERSION };
+  const meta = { root: opts.root, date: new Date().toISOString(), version: 1, rulesVersion: RULES_VERSION, requestedScope: opts.scope };
   fs.mkdirSync(opts.outAbs, { recursive: true });
   fs.writeFileSync(path.join(opts.outAbs, 'findings.json'),
-    JSON.stringify({ ...meta, filesScanned: stats.scanned, rules: RULES.map(({ id, severity, category, title }) => ({ id, severity, category, title })), findings: findings.map(stripSrc), tasks }, null, 2));
+    JSON.stringify({ ...meta, filesScanned: stats.scanned, rules: RULES.map(({ id, severity, category, title, fix }) => ({ id, severity, category, title, fix })), findings: findings.map(stripSrc), tasks }, null, 2));
   fs.writeFileSync(path.join(opts.outAbs, 'report.md'), reportMd(meta, findings, tasks, waived, stats));
   fs.writeFileSync(path.join(opts.outAbs, 'tasks.md'), tasksMd(tasks, scriptRelFrom(opts.root)));
   const sev = countBy(tasks, (t) => t.severity);
@@ -627,7 +646,7 @@ function cmdValidate(opts) {
   if (!fs.existsSync(baselineFile)) die(`no baseline at ${baselineFile}; run "scan" first`);
   const baseline = JSON.parse(fs.readFileSync(baselineFile, 'utf8'));
   const waivers = loadWaivers(opts.root);
-  const { findings: current, stats } = scan(opts.root, selfExcludes(opts.root, opts.outAbs));
+  const { findings: current, stats } = scan(opts.root, selfExcludes(opts.root, opts.outAbs), opts.scope === 'auto' ? (baseline.requestedScope || 'auto') : opts.scope);
   // An empty scan would mark every task "fixed": treat it as a wrong directory, not a pass.
   if (stats.scanned === 0 && baseline.tasks.length) die(`no scannable files under ${opts.root}; refusing to mark ${baseline.tasks.length} task(s) fixed`);
   const baseRules = baseline.rulesVersion || 1;
