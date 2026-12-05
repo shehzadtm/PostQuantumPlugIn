@@ -18,6 +18,7 @@ jobs:
       - name: Validate evidence and report contracts
         run: |
           /usr/bin/python3 tests/adf-evidence.test.py
+          /usr/bin/python3 tests/adf-boundaries.test.py
           /usr/bin/python3 tests/report-format.test.py
       - name: Create complete reports and render every page
         run: |

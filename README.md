@@ -1,4 +1,4 @@
-# PQC Migrator for Codex â€” preview 0.3.0
+# PQC Migrator for Codex preview 0.4.0
 
 Adapted from areai51/PQC-Migrator commit c93218fbfd4508892523ea25a5992f56503ed3e3. The original licence and scanner attribution are retained. This repository contains the adapted plugin and synthetic test fixtures.
 
@@ -52,3 +52,13 @@ Adds the pqc-adf-security skill, 18 additional source extensions, structural evi
 For an existing pqc-local marketplace installation, refresh with `codex plugin add pqc-migrator@pqc-local`, then restart Codex and confirm version 0.3.0. Keep the marketplace source folder available. Do not manually edit the installed cache.
 
 Reports: docs/audits/ADF-CORPUS-030.md and docs/audits/APPS-CLOUD-UI-KIT-030.md. Corrections are proposals; Oracle deployment and PQ handshakes remain untested. The skill extends the original plugin and does not retrain the model.
+
+## Version 0.4.0 ADF evidence update
+
+Extends the existing ADF skill; no unrelated identity-management product skill is included. Adds safe ADF context-parameter evidence, lexical SQL-to-Java call references and Oracle crypto API candidates for demonstrated ADF dependencies. The crypto scanner and rules version 4 remain unchanged from 0.3.0.
+
+The maintained source register is plugins/pqc-migrator/skills/pqc-adf-security/references/source-register.md with a JSON counterpart. It records URLs, pinned commits or document versions, review date, scope, contribution and limits. Guidance covers ADF framing/test automation, deployment-model evidence, audit events and measured performance checks after cryptography and security.
+
+Eight additional tests are in tests/adf-boundaries.test.py. Run with Python 3.9+ and lxml alongside tests/adf-evidence.test.py and the Node suite. No downloaded application or database package is executed by these tests.
+
+Refresh an existing installation with `codex plugin add pqc-migrator@pqc-local`, restart Codex, and verify 0.4.0. Prior reports retain their original assessment versions. See docs/ADF-040-TEST-PLAN.md.

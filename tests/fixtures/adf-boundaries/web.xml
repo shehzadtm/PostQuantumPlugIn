@@ -1,0 +1,8 @@
+<web-app>
+<context-param><param-name>oracle.adf.view.rich.automation.ENABLED</param-name><param-value>FULL</param-value></context-param>
+<context-param><param-name>oracle.adf.view.rich.security.FRAME_BUSTING</param-name><param-value>never</param-value></context-param>
+<context-param><param-name>oracle.adf.view.ALLOWED_ORIGINS</param-name><param-value>https://user:DO_NOT_EXPORT@example.invalid</param-value></context-param>
+<context-param><param-name>database.password</param-name><param-value>DO_NOT_EXPORT</param-value></context-param>
+<context-param><param-name>org.apache.myfaces.trinidad.resource.DEBUG</param-name><param-value>DO_NOT_EXPORT</param-value></context-param>
+<context-param><param-name>javax.faces.STATE_SAVING_METHOD</param-name><param-value>server</param-value></context-param>
+</web-app>

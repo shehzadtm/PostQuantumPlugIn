@@ -1,0 +1,7 @@
+# Synthetic ADF deployment review input, not an executable or certified WDT model.
+topology:
+  Server:
+    ManagedServer:
+      SSL:
+        Enabled: true
+        HostnameVerificationIgnored: true
