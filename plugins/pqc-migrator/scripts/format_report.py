@@ -53,6 +53,12 @@ def set_text(p,s):
 
 def paragraph(template,s,heading=False):
     p=set_text(copy.deepcopy(template),s)
+    props=p.find(q('pPr'))
+    if props is None:props=E.SubElement(p,q('pPr'))
+    # Long source paths must not stretch words across justified lines.
+    for c in list(props):
+        if c.tag==q('jc'):props.remove(c)
+    E.SubElement(props,q('jc')).set(q('val'),'left')
     if heading:
         props=p.find(q('pPr'))
         if props is None:props=E.SubElement(p,q('pPr'))
