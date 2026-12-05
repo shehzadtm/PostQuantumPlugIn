@@ -5,6 +5,8 @@ description: Format an existing complete PQC audit or remediation report as a Wo
 
 # PQC report presentation
 
+This is the default final-report workflow for every completed PQC audit and remediation review. Produce both complete Markdown and FMW-styled Word unless the user explicitly requests another format. This visual standard must never reduce report content.
+
 This skill changes appearance only. The complete reviewed Markdown report is authoritative. Never summarize, suppress, merge away or soften findings, counts, evidence, URLs, caveats, limitations or recommendations to fit the template. Do not impose incident RCA conclusions, a root-cause status or mandatory six-section content on a PQC audit. Preserve the source section order and full text. Keep scanner observations, analyst findings and deployment unknowns distinct.
 
 Read ../../assets/REPORT-FORMAT.md. The plugin bundles its own customer-neutral reference and formatter; no FMW plugin installation or creator-specific path is required. Resolve paths relative to this skill, not the working directory. Write report output into a new revision folder in the user's workspace, never into the plugin cache. Keep prior reports unchanged.

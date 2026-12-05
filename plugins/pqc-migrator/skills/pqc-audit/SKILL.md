@@ -23,4 +23,4 @@ Waivers use .pqc-waivers.json in the target: array entries contain rule, path, r
 
 For Oracle WebCenter, ADF or WebLogic 12.2.1.4 on Java 8, read references/oracle-12c.md before triage. Apply its version and deployment evidence gates.
 
-For a Word report, use sibling pqc-report after completing the full analyst report. Formatting must preserve all findings and content.
+For every completed audit, use sibling pqc-report to produce the full Markdown report and an FMW-styled Word copy by default. Preserve all findings, evidence, counts, caveats and recommendations. Only an explicit user format override changes this default. If Word generation or rendering is unavailable, retain the full Markdown report and disclose the limitation; never claim an unproduced or unverified deliverable.

@@ -15,4 +15,4 @@ Retry failed changes at most three times, record blockers and continue independe
 
 Finish with full application tests and full scanner validation. Report fixed, waived, open and blocked items separately, failures and external checks outstanding. Validator-updated checkboxes can include waivers; checked does not always mean remediated. Never claim quantum safety solely from passing validation.
 
-When a Word remediation report is requested, use sibling pqc-report and preserve all fixed, waived, open and blocked items and validation limits.
+For every completed remediation review, use sibling pqc-report to produce the full Markdown report and an FMW-styled Word copy by default, preserving all fixed, waived, open and blocked items and validation limits. Honor an explicit user format override. If Word generation or rendering is unavailable, retain Markdown and disclose the limitation.
