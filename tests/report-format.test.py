@@ -18,6 +18,13 @@ class Reports(unittest.TestCase):
     for n in ref.namelist():
      if n.startswith(('word/media/','word/theme/')) or n=='word/styles.xml':self.assertEqual(z.read(n),ref.read(n))
    with self.assertRaises(FileExistsError):m.generate(src,p/'out',template,'TEST','r001','2026-12-05 UTC')
+ def test_readable_rating_tables_and_hyperlinks(self):
+  table=m.make_table(None,[['Item','Details'],['Severity','Serious'],['Correction','Keep all text and validate before deployment.']])
+  self.assertEqual(len(table.xpath('./w:tr/w:trPr/w:tblHeader',namespaces=m.NS)),1)
+  self.assertIn('F5C08A',table.xpath('.//w:shd/@w:fill',namespaces=m.NS))
+  self.assertEqual(table.xpath('./w:tblGrid/w:gridCol/@w:w',namespaces=m.NS),['2100','7600'])
+  p=E.Element(m.q('p'));m.set_text(p,'Evidence https://example.com/source#L12 remains visible')
+  self.assertIn('HYPERLINK',p.xpath('./w:fldSimple/@w:instr',namespaces=m.NS)[0]);self.assertIn('https://example.com/source#L12',m.text(p))
  def test_no_silent_html_or_image_loss(self):
   for s in ['<table>text</table>','![diagram](test.png)']:
    with self.assertRaises(ValueError):m.blocks(s)

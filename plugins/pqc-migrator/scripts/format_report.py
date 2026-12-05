@@ -11,7 +11,7 @@ def q(n): return '{'+W+'}'+n
 def text(x): return ''.join((n.text or '') if n.tag==q('t') else '\n' for n in x.iter() if n.tag in (q('t'),q('br')))
 def inline(s):
     s=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',r'\1 (\2)',s)
-    return re.sub(r'\*\*([^*]+)\*\*',r'\1',s).replace('`','')
+    return re.sub(r'\*\*([^*]+)\*\*',r'\1',s).replace('`','').replace(r'\|','|')
 def blocks(md):
     out=[]; lines=md.splitlines(); i=0
     while i<len(lines):
@@ -45,10 +45,16 @@ def set_text(p,s):
     for c in list(p):
         if c.tag!=q('pPr'): p.remove(c)
     for n,line in enumerate(s.split('\n')):
-        r=E.SubElement(p,q('r'))
-        if rpr is not None:r.append(copy.deepcopy(rpr))
-        if n:E.SubElement(r,q('br'))
-        t=E.SubElement(r,q('t'));t.set('{http://www.w3.org/XML/1998/namespace}space','preserve');t.text=line
+        if n:E.SubElement(E.SubElement(p,q('r')),q('br'))
+        chunks=re.split(r'(https://[^\s)]+)',line)
+        for chunk in chunks:
+            if not chunk:continue
+            holder=p
+            if chunk.startswith('https://'):
+                holder=E.SubElement(p,q('fldSimple'));holder.set(q('instr'),' HYPERLINK "'+chunk.replace('"','%22')+'" ')
+            r=E.SubElement(holder,q('r'))
+            if rpr is not None:r.append(copy.deepcopy(rpr))
+            node=E.SubElement(r,q('t'));node.set('{http://www.w3.org/XML/1998/namespace}space','preserve');node.text=chunk
     return p
 
 def paragraph(template,s,heading=False):
@@ -66,35 +72,52 @@ def paragraph(template,s,heading=False):
             if c.tag in [q('numPr'),q('pageBreakBefore')]: props.remove(c)
         num=E.SubElement(props,q('numPr'));E.SubElement(num,q('numId')).set(q('val'),'0')
         E.SubElement(props,q('keepNext'))
+    for r in p.findall('.//'+q('r')):
+        rp=r.find(q('rPr'))
+        if rp is None:rp=E.SubElement(r,q('rPr'))
+        for c in list(rp):
+            if c.tag in {q('rFonts'),q('sz'),q('szCs')}:rp.remove(c)
+        fonts=E.SubElement(rp,q('rFonts'));fonts.set(q('ascii'),'Oracle Sans');fonts.set(q('hAnsi'),'Oracle Sans')
+        E.SubElement(rp,q('sz')).set(q('val'),'28' if heading else '22')
+        if heading:E.SubElement(rp,q('b'))
     return p
 
 def make_table(template,rows):
-    t=copy.deepcopy(template); trs=t.findall(q('tr')); header,body=trs[0],trs[1]
-    for tr in trs:t.remove(tr)
-    grid=t.find(q('tblGrid'))
-    for c in list(grid):grid.remove(c)
-    width=9700; count=len(rows[0]); widths=[width//count]*count
-    if count==4:widths=[2400,3300,2000,2000]
-    for w in widths:E.SubElement(grid,q('gridCol')).set(q('w'),str(w))
-    for row_idx,row in enumerate(rows):
-        tr=copy.deepcopy(header if row_idx==0 else body)
-        cells=tr.findall(q('tc')); prototype=cells[0]
-        for c in cells:tr.remove(c)
-        trpr=tr.find(q('trPr'))
-        if trpr is None:trpr=E.SubElement(tr,q('trPr'))
-        for c in list(trpr):
-            if c.tag in [q('trHeight'),q('cantSplit')]:trpr.remove(c)
-        if row_idx==0 and trpr.find(q('tblHeader')) is None:E.SubElement(trpr,q('tblHeader'))
-        for idx,cell in enumerate(row):
-            tc=copy.deepcopy(prototype);pr=tc.find(q('tcPr'))
-            if pr is not None:
-                w=pr.find(q('tcW'))
-                if w is not None:w.set(q('w'),str(widths[idx]))
-            paras=tc.findall(q('p'));p=paras[0]
-            for c in list(tc):
-                if c.tag!=q('tcPr'):tc.remove(c)
-            tc.append(set_text(p,cell));tr.append(tc)
-        t.append(tr)
+    # Recreate neutral table components; no customer sample content is imported.
+    t=E.Element(q('tbl'));pr=E.SubElement(t,q('tblPr'))
+    E.SubElement(pr,q('tblW'),{q('w'):'9700',q('type'):'dxa'})
+    E.SubElement(pr,q('tblLayout'),{q('type'):'fixed'})
+    margins=E.SubElement(pr,q('tblCellMar'))
+    for side in ['top','left','bottom','right']:E.SubElement(margins,q(side),{q('w'):'110',q('type'):'dxa'})
+    borders=E.SubElement(pr,q('tblBorders'))
+    for side in ['top','left','bottom','right','insideH','insideV']:E.SubElement(borders,q(side),{q('val'):'single',q('sz'):'4',q('color'):'D9D9D9'})
+    count=len(rows[0]);widths=[9700//count]*count
+    if count==2:widths=[2100,7600]
+    if count==4 and rows[0][0]=='Finding':widths=[2600,1500,1100,4500]
+    grid=E.SubElement(t,q('tblGrid'))
+    for width in widths:E.SubElement(grid,q('gridCol'),{q('w'):str(width)})
+    ratings={'Critical':('9C2424','FFFFFF'),'Serious':('F5C08A','542800'),'Medium':('FFF0B3','594500'),'Low':('D9E9EF','214C5A')}
+    for index,row in enumerate(rows):
+        tr=E.SubElement(t,q('tr'));trpr=E.SubElement(tr,q('trPr'))
+        if index==0:E.SubElement(trpr,q('tblHeader'))
+        if max(map(len,row))<1200:E.SubElement(trpr,q('cantSplit'))
+        for col,cell in enumerate(row):
+            tc=E.SubElement(tr,q('tc'));cp=E.SubElement(tc,q('tcPr'))
+            E.SubElement(cp,q('tcW'),{q('w'):str(widths[col]),q('type'):'dxa'})
+            E.SubElement(cp,q('vAlign'),{q('val'):'top'})
+            fill='2C5967' if index==0 else ('F1F4F5' if index%2 else 'FFFFFF');color='FFFFFF' if index==0 else '242424'
+            if index and cell in ratings:fill,color=ratings[cell]
+            E.SubElement(cp,q('shd'),{q('fill'):fill,q('val'):'clear'})
+            para=E.SubElement(tc,q('p'));pp=E.SubElement(para,q('pPr'))
+            E.SubElement(pp,q('spacing'),{q('before'):'0',q('after'):'50',q('line'):'240',q('lineRule'):'auto'})
+            E.SubElement(pp,q('jc'),{q('val'):'left'})
+            r=E.SubElement(para,q('r'));rp=E.SubElement(r,q('rPr'))
+            E.SubElement(rp,q('rFonts'),{q('ascii'):'Oracle Sans',q('hAnsi'):'Oracle Sans'})
+            E.SubElement(rp,q('sz'),{q('val'):'21'})
+            E.SubElement(rp,q('color'),{q('val'):color})
+            if index==0 or (count==2 and col==0) or cell in ratings:E.SubElement(rp,q('b'))
+            E.SubElement(r,q('t')).text=cell
+            set_text(para,cell)
     return t
 
 def generate(source,output,template,case_id,revision,date,subject="Repository Assessment",detail="Audit Findings",environment="Repository audit"):
@@ -104,7 +127,7 @@ def generate(source,output,template,case_id,revision,date,subject="Repository As
     doc=E.fromstring(parts['word/document.xml']);body=doc.find(q('body'));old=list(body)
     cover=[copy.deepcopy(x) for x in old[:10]];sect=copy.deepcopy(old[-1])
     pbody=old[35]; headings={1:old[34],2:old[34],3:old[36]};table=old[38]
-    cover_values=['PQC Audit Report',subject,detail,'PQC Migrator','Technical assessment',date+'   Version '+revision+'   Case '+case_id]
+    cover_values=['ADF Security Review',subject,detail,'ADF Post-Quantum Cryptography and Security Auditor','Technical assessment',date+'   Version '+revision+'   Case '+case_id]
     for p,s in zip(cover,cover_values):set_text(p,s)
     set_text(cover[9],'Draft and unreviewed')
     for x in list(body):body.remove(x)

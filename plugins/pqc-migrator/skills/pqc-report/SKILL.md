@@ -1,13 +1,13 @@
 ---
 name: pqc-report
-description: Format an existing complete PQC audit or remediation report as a Word document using the FMW RCA visual design, preserving all content and evidence.
+description: Format an existing complete PQC audit or remediation report as a Word document using the table-based ADF review layout, preserving all content and evidence.
 ---
 
 # PQC report presentation
 
-This is the default final-report workflow for every completed PQC audit and remediation review. Produce both complete Markdown and FMW-styled Word unless the user explicitly requests another format. This visual standard must never reduce report content.
+This is the default final-report workflow for every completed PQC audit and remediation review. Produce both complete Markdown and table-based Word unless the user explicitly requests another format. This visual standard must never reduce report content.
 
-This skill changes appearance only. The complete reviewed Markdown report is authoritative. Never summarize, suppress, merge away or soften findings, counts, evidence, URLs, caveats, limitations or recommendations to fit the template. Do not impose incident RCA conclusions, a root-cause status or mandatory six-section content on a PQC audit. Preserve the source section order and full text. Keep scanner observations, analyst findings and deployment unknowns distinct.
+This skill changes appearance only. The complete reviewed Markdown report is authoritative. Never summarize, suppress, merge away or soften findings, counts, evidence, URLs, caveats, limitations or recommendations to fit the template. Do not impose incident RCA conclusions, a root-cause status or mandatory six-section content on a PQC audit. Preserve full source text and evidence. Organize current findings into tables, and retain prior full assessments as clearly labelled supporting context. Keep scanner observations, analyst findings and deployment unknowns distinct.
 
 Read ../../assets/REPORT-FORMAT.md. The plugin bundles its own customer-neutral reference and formatter; no FMW plugin installation or creator-specific path is required. Resolve paths relative to this skill, not the working directory. Write report output into a new revision folder in the user's workspace, never into the plugin cache. Keep prior reports unchanged.
 
@@ -22,3 +22,15 @@ The full original title remains in the body; short cover labels must not replace
 Verify source hash, full ordered block/table-cell equivalence and unchanged template artwork/styles/theme. The integrity manifest checks content, not visual quality. Render the final DOCX, inspect every page, fix overflow/spacing without removing content, and record fonts and any field-refresh limitations. Template branding does not imply Oracle authorship, endorsement, approval or certification. Never claim visual QA without actual inspection. Keep machine-readable findings and evidence files intact alongside the report; Word does not replace them.
 
 Render findings in cryptography/PQC, security, then other-practices order. Every finding must include exact source lines or XML elements (binary artifacts use hashes), affected role/resource/operation, evidence status, proposed correction, versioned reference and justification, validation and rollback, and separate fix status. Preserve any prior full report as a clearly labeled historical appendix when extending it.
+
+## Default review skeleton from version 0.4.0
+
+Use document control, executive overview, scope and rating legend, findings and proposed corrections, detailed finding tables, then the complete supporting assessment context. This skeleton adapts a user-supplied configuration review; no customer data, contacts, topology, screenshots or private document are bundled.
+
+Use Critical, Serious, Medium and Low as severity ratings. Severity is separate from cryptography/security/other-practices category, evidence status and correction status. Require severity_basis for each record; state exposure assumptions. Map original scanner High to Serious only in presentation and preserve raw scanner labels and counts. Do not invent severity or promote a verification gap to a confirmed vulnerability.
+
+Generate the complete tabular Markdown from validated findings JSON and full context:
+
+    python "<plugin-root>/scripts/tabulate_findings.py" "<findings-reviewed.json>" --context "<complete-context.md>" --output "<new-tabulated-report.md>" --title "<specific assessment title>" --date "<date and timezone>"
+
+Then format that Markdown with format_report.py above. Use the summary table for category, severity and full proposed corrections; detailed two-column tables carry every role/resource/operation, evidence line, server/data path, rationale, reference, validation and rollback. Do not compress the full record into a crowded wide table. Color supports the severity text; never use color alone. Render and inspect every page, including repeated table headers and split rows. Source URLs are retained and emitted as clickable Word hyperlink fields.

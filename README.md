@@ -1,4 +1,4 @@
-# PQC Migrator for Codex preview 0.4.0
+# Oracle ADF Post-Quantum Cryptography & Security Auditor 0.4.0
 
 Adapted from areai51/PQC-Migrator commit c93218fbfd4508892523ea25a5992f56503ed3e3. The original licence and scanner attribution are retained. This repository contains the adapted plugin and synthetic test fixtures.
 
@@ -62,3 +62,9 @@ The maintained source register is plugins/pqc-migrator/skills/pqc-adf-security/r
 Eight additional tests are in tests/adf-boundaries.test.py. Run with Python 3.9+ and lxml alongside tests/adf-evidence.test.py and the Node suite. No downloaded application or database package is executed by these tests.
 
 Refresh an existing installation with `codex plugin add pqc-migrator@pqc-local`, restart Codex, and verify 0.4.0. Prior reports retain their original assessment versions. See docs/ADF-040-TEST-PLAN.md.
+
+## Report presentation
+
+Version 0.4.0 uses a customer-neutral configuration-review skeleton: document control, executive overview, scope/rating legend, findings with proposed corrections, complete detail tables and supporting context. Ratings are Critical, Serious, Medium and Low. Evidence status and fix status are separate. The private example document is not bundled. The technical install identifier remains pqc-migrator.
+
+Current tabulated demonstrations are docs/audits/ADF-CORPUS-040.md and docs/audits/APPS-CLOUD-UI-KIT-040.md. tabulate_findings.py requires reviewed records with severity and severity_basis, and preserves complete supporting context. format_report.py supplies readable tables, severity fills and clickable source hyperlink fields.

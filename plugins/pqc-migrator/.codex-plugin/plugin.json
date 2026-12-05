@@ -1,14 +1,14 @@
 {
   "name": "pqc-migrator",
   "version": "0.4.0",
-  "description": "Local PQC readiness assessment and supervised migration planning, adapted from areai51/PQC-Migrator.",
+  "description": "Oracle ADF post-quantum cryptography readiness, security auditing, supervised correction planning and evidence-backed reports.",
   "skills": "./skills/",
   "interface": {
-    "displayName": "PQC Migrator",
-    "shortDescription": "Audit crypto usage, plan migration, and validate reviewed changes.",
+    "displayName": "Oracle ADF Post-Quantum Cryptography & Security Auditor",
+    "shortDescription": "Audit ADF crypto and security; plan fixes and report evidence.",
     "category": "Productivity",
     "defaultPrompt": [
-      "Use PQC Migrator to audit this repository and prepare a migration plan without changing application code."
+      "Audit this ADF application for post-quantum cryptography readiness and security. Produce tabulated findings, severity ratings and justified corrections without changing application code."
     ]
   }
 }

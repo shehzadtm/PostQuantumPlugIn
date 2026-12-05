@@ -26,7 +26,7 @@ class EvidenceTests(unittest.TestCase):
  def test_boundary_and_line_validation(self):
   self.write('Action.java','class Action {}\n')
   f={k:'review required' for k in ['id','role','resource','operation','entry_point','server_check','data_access','impact','correction','justification','validation','rollback']}
-  f.update(source_repository='https://github.com/example/sample',source_revision='a'*40,category='security',status='insufficient evidence',fix_status='proposed',evidence=[{'file':'Action.java','line':1}],references=[{'url':'https://example.org/spec','version':'1','section':'A'}])
+  f.update(severity='Medium',severity_basis='Synthetic test rating',source_repository='https://github.com/example/sample',source_revision='a'*40,category='security',status='insufficient evidence',fix_status='proposed',evidence=[{'file':'Action.java','line':1}],references=[{'url':'https://example.org/spec','version':'1','section':'A'}])
   self.assertEqual(m.validate_findings([f],self.root),[])
   f['evidence'][0]['line']=2;self.assertTrue(m.validate_findings([f],self.root))
   f['evidence'][0]={'file':'../outside.java','line':1};self.assertTrue(m.validate_findings([f],self.root))
@@ -36,6 +36,6 @@ class EvidenceTests(unittest.TestCase):
  def test_missing_binary_line_is_not_invented(self):
   p=self.root/'test.jks';p.write_bytes(b'opaque artifact')
   f={k:'review required' for k in ['id','role','resource','operation','entry_point','server_check','data_access','impact','correction','justification','validation','rollback']}
-  f.update(source_repository='https://github.com/example/sample',source_revision='a'*40,category='cryptography-pqc',status='insufficient evidence',fix_status='blocked',evidence=[{'file':'test.jks','kind':'binary','sha256':m.hashlib.sha256(p.read_bytes()).hexdigest()}],references=[{'url':'https://example.org/spec','version':'1','section':'A'}])
+  f.update(severity='Medium',severity_basis='Synthetic test rating',source_repository='https://github.com/example/sample',source_revision='a'*40,category='cryptography-pqc',status='insufficient evidence',fix_status='blocked',evidence=[{'file':'test.jks','kind':'binary','sha256':m.hashlib.sha256(p.read_bytes()).hexdigest()}],references=[{'url':'https://example.org/spec','version':'1','section':'A'}])
   self.assertEqual(m.validate_findings([f],self.root),[]);f['evidence'][0]['line']=0;self.assertTrue(m.validate_findings([f],self.root))
 if __name__=='__main__':unittest.main()

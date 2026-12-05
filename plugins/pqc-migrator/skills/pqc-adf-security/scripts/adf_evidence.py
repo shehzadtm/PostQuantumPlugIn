@@ -89,7 +89,7 @@ STATUSES={'confirmed in source','runtime verification needed','insufficient evid
 def validate_findings(data,root):
     """Require reviewable evidence and corrections without inventing missing checks."""
     root=Path(root).resolve();errors=[]
-    required=['source_repository','source_revision','id','category','status','role','resource','operation','entry_point','server_check','data_access','impact','correction','justification','references','validation','rollback','fix_status','evidence']
+    required=['source_repository','source_revision','id','category','severity','severity_basis','status','role','resource','operation','entry_point','server_check','data_access','impact','correction','justification','references','validation','rollback','fix_status','evidence']
     if not isinstance(data,list):return ['findings must be an array']
     for n,f in enumerate(data):
         prefix=f'finding {n+1}'
@@ -99,6 +99,7 @@ def validate_findings(data,root):
         if not str(f.get('source_repository','')).startswith('https://'):errors.append(f'{prefix}: source repository HTTPS URL required')
         for k in required:
             if k not in f or f[k] in ('',None,[]):errors.append(f'{prefix}: missing {k}')
+        if f.get('severity') not in {'Critical','Serious','Medium','Low'}:errors.append(f'{prefix}: invalid severity')
         if f.get('category') not in CATEGORIES:errors.append(f'{prefix}: invalid category')
         if f.get('status') not in STATUSES:errors.append(f'{prefix}: invalid evidence status')
         if f.get('fix_status') not in {'proposed','applied and tested','blocked','not applicable'}:errors.append(f'{prefix}: invalid fix status')

@@ -1,0 +1,22 @@
+import copy,importlib.util,unittest
+from pathlib import Path
+p=Path(__file__).resolve().parents[1]/'plugins/pqc-migrator/scripts/tabulate_findings.py'
+s=importlib.util.spec_from_file_location('tabulator',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+class Tables(unittest.TestCase):
+ def fixture(self):
+  f={k:'Full text '+k for k in m.LABELS};f.update(id='ADF-01',severity='Serious',source_repository='https://github.com/example/adf',source_revision='a'*40,evidence=[{'file':'View/Action.java','line':12}],references=[{'url':'https://example.com/guide','version':'12.2.1.4','section':'Access rules'}]);return f
+ def test_full_fields_context_and_source_lines(self):
+  f=self.fixture();f['extra_note']='Retain additional explanation';context='Original full context with 99 findings and every caveat.';out=m.build([f],context,'ADF assessment','5 December 2026')
+  for k in m.LABELS:self.assertIn(f[k],out)
+  self.assertIn('#L12',out);self.assertIn('Retain additional explanation',out);self.assertTrue(out.endswith(context));self.assertIn('| 0 | 1 | 0 | 0 |',out)
+ def test_rejects_missing_and_invalid_severity(self):
+  f=self.fixture();f['severity']='High'
+  with self.assertRaises(ValueError):m.build([f],'','T','D')
+  del f['correction']
+  with self.assertRaises(ValueError):m.build([f],'','T','D')
+ def test_duplicate_ids_rejected(self):
+  f=self.fixture()
+  with self.assertRaises(ValueError):m.build([f,copy.deepcopy(f)],'','T','D')
+ def test_cells_escape_pipes_without_loss(self):
+  self.assertEqual(m.cell('a|b'),'a\\|b')
+if __name__=='__main__':unittest.main()
