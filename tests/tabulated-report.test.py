@@ -19,4 +19,13 @@ class Tables(unittest.TestCase):
   with self.assertRaises(ValueError):m.build([f,copy.deepcopy(f)],'','T','D')
  def test_cells_escape_pipes_without_loss(self):
   self.assertEqual(m.cell('a|b'),'a\\|b')
+ def test_provenance_precedes_findings_and_preserves_zero_finding_sources(self):
+  provenance={'sources':[{'repository':'https://example.com/clean','revision':'b'*40,'folder':'audit-targets/clean'}],'environment':'Windows source review','checks':'Static only','runtime_status':'Not tested'}
+  out=m.build([],'full context','Review','D',provenance)
+  self.assertLess(out.index('Source and test provenance'),out.index('Executive overview'))
+  for value in ['https://example.com/clean','b'*40,'audit-targets/clean','Windows source review','Not tested']:self.assertIn(value,out)
+ def test_missing_provenance_is_not_a_test_pass(self):
+  out=m.build([self.fixture()],'','Review','D')
+  self.assertIn('| Application runtime verification | Not recorded |',out)
+  self.assertIn('https://github.com/example/adf',out.split('## 1 Document control')[0])
 if __name__=='__main__':unittest.main()

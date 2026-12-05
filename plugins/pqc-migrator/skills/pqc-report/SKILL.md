@@ -34,3 +34,11 @@ Generate the complete tabular Markdown from validated findings JSON and full con
     python "<plugin-root>/scripts/tabulate_findings.py" "<findings-reviewed.json>" --context "<complete-context.md>" --output "<new-tabulated-report.md>" --title "<specific assessment title>" --date "<date and timezone>"
 
 Then format that Markdown with format_report.py above. Use the summary table for category, severity and full proposed corrections; detailed two-column tables carry every role/resource/operation, evidence line, server/data path, rationale, reference, validation and rollback. Do not compress the full record into a crowded wide table. Color supports the severity text; never use color alone. Render and inspect every page, including repeated table headers and split rows. Source URLs are retained and emitted as clickable Word hyperlink fields.
+
+## Source and test provenance
+
+Start every report body, immediately after its specific title and before the executive overview, with a Source and test provenance table. Identify each assessed repository URL or local-only source, exact reviewed commit, analyzed folder or subdirectory, review date, analysis/test environment, checks actually performed and their evidence paths or run URLs. Distinguish the application's runtime testing from plugin regression tests. State unperformed deployment, authorization or PQ handshake checks explicitly. Never infer a pass from fixtures or fill unknown values with guesses. Include repositories with zero findings. For shared reports use a workspace-relative folder if the absolute path exposes private machine details, and label it accordingly.
+
+Pass --provenance <provenance.json> to tabulate_findings.py. The object has sources (an array of repository, revision and folder objects), review_date, environment, checks, test_evidence and runtime_status text fields. Omitted values render as Not recorded, not as successful testing. Existing source evidence remains in each finding as well.
+
+The distribution includes tests/ and language-samples/ for reproducible synthetic checks. These repository-level fixtures are distinct from the installed plugin's test/ suite and from external application runtime verification.

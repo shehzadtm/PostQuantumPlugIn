@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "repository": "https://github.com/oracle/apps-cloud-ui-kit",
+      "revision": "1df776531d0e75a87371358db8e6ffa9c63aa77d",
+      "folder": "audit-targets/apps-cloud-ui-kit (relative to C:/customer data/PostQuantumPlugin)"
+    }
+  ],
+  "review_date": "5 December 2026 Asia/Dubai",
+  "environment": "Local Windows source review; Linux GitHub Actions validates plugin fixtures and report generation.",
+  "checks": "Static source/metadata review and ADF evidence collection; 284 evidence records, no XML parse issues. Plugin fixture results are separate from application runtime testing.",
+  "test_evidence": "Source: audit-results/extra-sources/adf-ui-kit-040-evidence.json; plugin regression evidence: https://github.com/shehzadtm/PostQuantumPlugIn/actions/runs/47535204388 ; report validation: https://github.com/shehzadtm/PostQuantumPlugIn/actions/runs/47535204252 (version 0.4.0 baseline).",
+  "runtime_status": "Not deployed or runtime-tested on ADF/WebLogic. Authentication/authorization enforcement, database access and PQ TLS negotiation remain unverified."
+}

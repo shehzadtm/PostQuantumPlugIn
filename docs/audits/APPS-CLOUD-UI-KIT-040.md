@@ -1,11 +1,24 @@
 # Apps Cloud UI Kit Cryptography and Security Review
 
+## Source and test provenance
+
+| Item | Details |
+| --- | --- |
+| Repository or source | https://github.com/oracle/apps-cloud-ui-kit |
+| Reviewed revision | 1df776531d0e75a87371358db8e6ffa9c63aa77d |
+| Analyzed folder | audit-targets/apps-cloud-ui-kit (relative to C:/customer data/PostQuantumPlugin) |
+| Review date | 5 December 2026 Asia/Dubai |
+| Analysis and test environment | Local Windows source review; Linux GitHub Actions validates plugin fixtures and report generation. |
+| Checks performed | Static source/metadata review and ADF evidence collection; 284 evidence records, no XML parse issues. Plugin fixture results are separate from application runtime testing. |
+| Test evidence | Source: audit-results/extra-sources/adf-ui-kit-040-evidence.json; plugin regression evidence: https://github.com/shehzadtm/PostQuantumPlugIn/actions/runs/47535204388 ; report validation: https://github.com/shehzadtm/PostQuantumPlugIn/actions/runs/47535204252 (version 0.4.0 baseline). |
+| Application runtime verification | Not deployed or runtime-tested on ADF/WebLogic. Authentication/authorization enforcement, database access and PQ TLS negotiation remain unverified. |
+
 ## 1 Document control
 
 | Item | Details |
 | --- | --- |
 | Report date | 5 December 2026 Asia/Dubai |
-| Plugin | Oracle ADF Post-Quantum Cryptography & Security Auditor 0.4.0 |
+| Plugin | Oracle ADF Post-Quantum Cryptography & Security Auditor 0.4.1 |
 | Assessment | Source review; runtime validation is separate |
 | Review status | Prepared for stakeholder review; not vendor certification |
 
