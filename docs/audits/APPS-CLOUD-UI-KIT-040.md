@@ -4,9 +4,9 @@
 
 | Item | Details |
 | --- | --- |
-| Repository or source | https://github.com/oracle/apps-cloud-ui-kit |
+| Original Git URL (primary source) | https://github.com/oracle/apps-cloud-ui-kit/tree/master |
 | Reviewed revision | 1df776531d0e75a87371358db8e6ffa9c63aa77d |
-| Analyzed folder | audit-targets/apps-cloud-ui-kit (relative to C:/customer data/PostQuantumPlugin) |
+| Local scan folder (secondary) | audit-targets/apps-cloud-ui-kit (relative to C:/customer data/PostQuantumPlugin) |
 | Review date | 5 December 2026 20:15 Asia/Dubai (fresh scan) |
 | Analysis and test environment | Local Windows source review; Linux GitHub Actions validates plugin fixtures and report generation. |
 | Checks performed | Fresh rules-v4 scan: 179 files, zero crypto-pattern matches, two overlength lines skipped. ADF collector: 284 records, zero parse issues. Four manual finding evidence records revalidated; no fixes applied. |
@@ -18,7 +18,7 @@
 | Item | Details |
 | --- | --- |
 | Report date | 5 December 2026 Asia/Dubai |
-| Plugin | Oracle ADF Post-Quantum Cryptography & Security Auditor 0.4.1 |
+| Plugin | Oracle ADF Post-Quantum Cryptography & Security Auditor 0.4.2 |
 | Assessment | Source review; runtime validation is separate |
 | Review status | Prepared for stakeholder review; not vendor certification |
 

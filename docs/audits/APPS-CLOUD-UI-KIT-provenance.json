@@ -3,7 +3,8 @@
     {
       "repository": "https://github.com/oracle/apps-cloud-ui-kit",
       "revision": "1df776531d0e75a87371358db8e6ffa9c63aa77d",
-      "folder": "audit-targets/apps-cloud-ui-kit (relative to C:/customer data/PostQuantumPlugin)"
+      "folder": "audit-targets/apps-cloud-ui-kit (relative to C:/customer data/PostQuantumPlugin)",
+      "original_url": "https://github.com/oracle/apps-cloud-ui-kit/tree/master"
     }
   ],
   "review_date": "5 December 2026 20:15 Asia/Dubai (fresh scan)",

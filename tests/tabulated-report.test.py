@@ -28,4 +28,16 @@ class Tables(unittest.TestCase):
   out=m.build([self.fixture()],'','Review','D')
   self.assertIn('| Application runtime verification | Not recorded |',out)
   self.assertIn('https://github.com/example/adf',out.split('## 1 Document control')[0])
+ def test_original_branch_url_is_primary_and_file_links_remain_pinned(self):
+  url='https://github.com/example/adf/tree/feature/security/subdir'
+  provenance={'sources':[{'original_url':url,'repository':'https://github.com/example/adf','revision':'a'*40,'folder':'local/adf'}]}
+  out=m.build([self.fixture()],'','Review','D',provenance)
+  self.assertIn('| Original Git URL (primary source) | '+url+' |',out)
+  self.assertLess(out.index(url),out.index('local/adf'))
+  self.assertIn('/blob/'+('a'*40)+'/View/Action.java#L12',out)
+  self.assertNotIn('/tree/feature/security/subdir/blob/',out)
+ def test_local_only_source_does_not_invent_git_url(self):
+  out=m.build([],'','Review','D',{'sources':[{'folder':'local/project'}]})
+  self.assertIn('Not provided (local-only source)',out)
+  self.assertIn('| Local scan folder (secondary) | local/project |',out)
 if __name__=='__main__':unittest.main()
