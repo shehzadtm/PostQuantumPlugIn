@@ -24,3 +24,14 @@ jobs:
         with:
           name: pqc-test-results
           path: test-output/
+
+  oracle-java8:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test static Oracle-target fixtures
+        run: node tests/oracle-audit.mjs
+      - name: Compile and execute synthetic helpers on Java 8
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/workspace" -w /workspace eclipse-temurin:8-jdk sh -c 'mkdir -p test-output/java8 && javac -d test-output/java8 oracle-samples/legacy/src/LegacyCrypto.java oracle-samples/control/src/CleanHash.java && java -version && java -cp test-output/java8 LegacyCrypto && java -cp test-output/java8 CleanHash'

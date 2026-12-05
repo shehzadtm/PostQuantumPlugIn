@@ -20,3 +20,5 @@ For requested remediation use sibling pqc-fix. Never infer permission to push, p
 Validate: node "<skill-dir>/scripts/pqc.mjs" validate "<target-repo>" [--task T-001]. Exit 0 means no remaining unwaived detected findings relative to baseline; 1 means open/new findings; 2 means usage/configuration failure. A passing scan does not prove cryptographic correctness, compliance or quantum safety. Report fixed and waived separately.
 
 Waivers use .pqc-waivers.json in the target: array entries contain rule, path, reason, optional match, and expires (YYYY-MM-DD). Establish false positives from evidence. Accepted risk requires authorization and expiry. Never waive merely to turn validation green.
+
+For Oracle WebCenter, ADF or WebLogic 12.2.1.4 on Java 8, read references/oracle-12c.md before triage. Apply its version and deployment evidence gates.

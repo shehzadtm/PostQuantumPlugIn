@@ -1,12 +1,14 @@
 {
   "name": "pqc-migrator",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local PQC readiness assessment and supervised migration planning, adapted from areai51/PQC-Migrator.",
   "skills": "./skills/",
   "interface": {
     "displayName": "PQC Migrator",
     "shortDescription": "Audit crypto usage, plan migration, and validate reviewed changes.",
     "category": "Productivity",
-    "defaultPrompt": ["Use PQC Migrator to audit this repository and prepare a migration plan without changing application code."]
+    "defaultPrompt": [
+      "Use PQC Migrator to audit this repository and prepare a migration plan without changing application code."
+    ]
   }
 }

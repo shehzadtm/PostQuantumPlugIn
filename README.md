@@ -30,3 +30,7 @@ Multilingual source fixtures are in language-samples/. They are static scanner i
 ## Full six-language execution
 
 Run `node tests/run-all.mjs` in the supplied Codespace. See docs/CODESPACES.md and docs/TEST-RESULTS.md. The runner reports missing runtimes as gaps, not passes.
+
+## Oracle 12c audit profile (0.1.1)
+
+Targets WebCenter/ADF/WebLogic 12.2.1.4 with Java 8 for audit planning. Read docs/ORACLE-AUDIT-STATUS.md before interpreting results. Run `node tests/oracle-audit.mjs` for synthetic static checks. CI also executes Java 8 fixtures; no live Oracle deployment has been tested.
