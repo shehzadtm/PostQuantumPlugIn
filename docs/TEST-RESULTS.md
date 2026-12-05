@@ -10,3 +10,12 @@
 Run node tests/run-all.mjs in the supplied Codespace to check all runtimes. It saves logs and JSON under test-output and returns nonzero for failed or unavailable checks. Source samples are deliberately classical fixtures, not production or PQ-safe examples.
 
 Final upload-copy rerun: 15/15 integration checks passed after isolating temporary fixtures from the parent Git ignore rules using GIT_CEILING_DIRECTORIES. The original scanner remains unchanged.
+
+## Final cloud acceptance
+
+The complete workflow passed on 2026-12-05 for code commit cdff9b0dfc6d500351ed1627473ab76f99280ef5:
+https://github.com/shehzadtm/PostQuantumPlugIn/actions/runs/47503031029
+
+All 21 runner checks passed: upstream regression suite (10 tests), multilingual scanner integration (15 checks), original demo, and compilation/execution checks covering Java, Python, JavaScript, C, C++ and C#. Evidence upload also passed. Download pqc-test-results from that run for detailed logs. Earlier local runtime gaps above are now covered by the Linux container run.
+
+This validates the scanner and sample programs, not a live ADF/WebLogic deployment or a complete PQ migration through an installed Codex plugin. Those remain separate acceptance tests.
