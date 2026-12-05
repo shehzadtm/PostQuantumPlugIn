@@ -34,9 +34,9 @@ Original scanner High maps to Serious and Moderate/Medium maps to Medium for pre
 
 | Finding | Category | Rating | Proposed correction |
 | --- | --- | --- | --- |
-| ADF-C01 Custom password storage and comparison | cryptography-pqc | Serious | Replace direct password equality with a vetted password-verification service: look up the account by login, retrieve a salted KDF representation and verify through a maintained password-KDF implementation. Update registration and password change together; migrate through verified login or reset, never by guessing existing formats. |
-| ADF-C02 Legacy Toy Store password predicate | cryptography-pqc | Serious | For reuse, delegate authentication to the supported identity provider or implement a vetted salted password-KDF verification service. Remove the password-equality query and migrate existing account representations safely. |
-| ADF-S01 Disabled Spring CSRF control | security | Medium | Configure anti-forgery protection compatible with the actual JSF/ADF request lifecycle, including partial submissions. Prefer narrow documented exceptions for verified stateless endpoints rather than blanket CSRF disablement. |
+| ADF-C01 Custom password storage and comparison | Cryptography / PQC | Serious | Replace direct password equality with a vetted password-verification service: look up the account by login, retrieve a salted KDF representation and verify through a maintained password-KDF implementation. Update registration and password change together; migrate through verified login or reset, never by guessing existing formats. |
+| ADF-C02 Legacy Toy Store password predicate | Cryptography / PQC | Serious | For reuse, delegate authentication to the supported identity provider or implement a vetted salted password-KDF verification service. Remove the password-equality query and migrate existing account representations safely. |
+| ADF-S01 Disabled Spring CSRF control | Security | Medium | Configure anti-forgery protection compatible with the actual JSF/ADF request lifecycle, including partial submissions. Prefer narrow documented exceptions for verified stateless endpoints rather than blanket CSRF disablement. |
 
 ## 5 Detailed finding records
 

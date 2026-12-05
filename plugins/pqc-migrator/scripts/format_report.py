@@ -93,7 +93,7 @@ def make_table(template,rows):
     for side in ['top','left','bottom','right','insideH','insideV']:E.SubElement(borders,q(side),{q('val'):'single',q('sz'):'4',q('color'):'D9D9D9'})
     count=len(rows[0]);widths=[9700//count]*count
     if count==2:widths=[2100,7600]
-    if count==4 and rows[0][0]=='Finding':widths=[2600,1500,1100,4500]
+    if count==4 and rows[0][0]=='Finding':widths=[2300,1800,1400,4200]
     grid=E.SubElement(t,q('tblGrid'))
     for width in widths:E.SubElement(grid,q('gridCol'),{q('w'):str(width)})
     ratings={'Critical':('9C2424','FFFFFF'),'Serious':('F5C08A','542800'),'Medium':('FFF0B3','594500'),'Low':('D9E9EF','214C5A')}
