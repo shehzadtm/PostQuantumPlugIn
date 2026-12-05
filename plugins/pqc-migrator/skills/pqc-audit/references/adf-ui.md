@@ -1,0 +1,19 @@
+# ADF and UI repository review
+
+Use this profile for ADF/JSF applications, JDeveloper workspaces and UI kits. Also read oracle-12c.md for a requested Oracle 12c deployment. A UI demo may contain Java server-side beans and task flows without a production database or SaaS backend.
+
+Inventory tracked languages and assets, JWS/JPR modules, shared ADF libraries, JSPX/JSFF pages, binding CPX/XML, Java beans, JavaScript dependencies and deployment descriptors. Describe actual features and data provenance: hard-coded demo values, in-memory lists, persistent storage and live service calls are different capabilities. Do not infer current service integration from a method name such as fetchRates.
+
+Scanner rules v3 include JSP, JSPX, JSFF, JPR, JWS, CPX, WSDL, HTML and XHTML as text inputs. This provides crypto-pattern coverage, not semantic ADF authorization, transport or dependency analysis. Record excluded binaries, size/line limits and minified files. Report asset counts separately from scanned source; image-heavy repositories must not appear comprehensively reviewed because of file count alone.
+
+Inventory ZIP/JAR/WAR/EAR content without executing it. If extracting, use a separate workspace input tree, enforce resolved-path containment, reject links and unsafe names, and set entry/count and expanded-byte limits before writing. Never extract into the plugin cache or over source. Record archive hashes and nested archives not reviewed. Keep scan output outside extracted inputs or use the exact configured output exclusion; previous reports can contaminate a new scan. A packaged app can require a separate scan. Inspect dependency manifests; a JAR filename alone does not prove version, provenance or runtime selection. Do not claim bytecode was audited from archive inventory alone.
+
+Trace active frame/resource/service URLs. XML namespace URIs, schema identifiers, documentation links and comments are not active plaintext connections. For dynamic URLs inspect the origin of host, port and scheme and the proxy/termination context. HTTP/WS findings are conventional security concerns, not PQ algorithm findings. TLS alone is not PQ protection.
+
+Read web.xml, weblogic.xml and supplied ADF/OPSS policies. Distinguish UI visibility or headless parameters from authorization. An isAuthenticated helper is not proof it is invoked for every protected resource; missing local constraints are an evidence gap when external SSO, a proxy or deployment policy may enforce access. Client-side JSF state saving alone does not prove missing integrity protection. Require runtime tamper and direct-resource authorization tests before asserting a bypass.
+
+Check embedded JavaScript and packaged libraries against current primary maintainer advisories. Report affected version separately from demonstrated reachability or exploitation. Trace untrusted inputs to DOM/JSON/XML consumers; fixed demo values and bundled resources do not by themselves establish an injection vulnerability. Do not treat non-security random demo values as cryptographic randomness.
+
+Compare README instructions against actual JSF references, JDeveloper migration metadata, library manifests and compiler configuration. Migration stamps and source/target Default are not proof of compatibility with the requested JDK/ADF/WebLogic release. Record conflicting evidence. Rebuild matching ADF libraries in dependency order in an isolated licensed environment before deployment claims.
+
+Keep all substantive findings in the full default report, with separate scanner results, manual findings, deployment gates and unassessed dependencies. Audit requests do not authorize upgrading libraries or modifying application code. For authorized fixes test ADF partial-page rendering, navigation, iframe/TLS behavior, dependency compatibility, authentication and authorization plus regression/rollback paths.

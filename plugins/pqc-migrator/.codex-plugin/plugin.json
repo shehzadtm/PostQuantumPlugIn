@@ -1,6 +1,6 @@
 {
   "name": "pqc-migrator",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Local PQC readiness assessment and supervised migration planning, adapted from areai51/PQC-Migrator.",
   "skills": "./skills/",
   "interface": {

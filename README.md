@@ -38,3 +38,9 @@ Targets WebCenter/ADF/WebLogic 12.2.1.4 with Java 8 for audit planning. Read doc
 ## FMW report appearance in version 0.2.0
 
 Use `pqc-report` to format a complete audit in the supplied FMW RCA visual style. This is appearance only: no findings, counts, evidence, caveats or recommendations may be suppressed. It preserves the complete Markdown report and produces a Word file plus a content-integrity record. See plugins/pqc-migrator/assets/REPORT-FORMAT.md. Word formatting requires Python 3.9+ and lxml; scanning still requires only Node. Render and inspect every page before presenting a Word report as visually verified.
+
+## ADF UI coverage in version 0.2.1
+
+The scanner now includes JSP, JSPX, JSFF, JPR, JWS, CPX, WSDL, HTML and XHTML. Rules version 3 signals this expanded detection surface; existing baselines remain valid for validation, with a newly detectable warning. Algorithm matching and upstream advisory text are otherwise unchanged. Added ADF UI guidance covers module/data provenance, archive boundaries, active endpoints versus XML namespaces, JSF/ADF authorization and dependency/version evidence.
+
+Run `node tests/adf-ui.mjs` for nine extension tests and a baseline-upgrade regression. This is pattern coverage, not semantic ADF analysis or a live Oracle deployment test. Complete Markdown and FMW-styled Word reports remain the default. Earlier test records describing an unchanged scanner refer to releases before 0.2.1.

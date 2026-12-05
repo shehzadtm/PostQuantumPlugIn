@@ -8,6 +8,7 @@ on:
       - 'tests/report-format.test.py'
       - 'docs/audits/ORACLE-SAMPLE-REVIEW.md'
       - 'docs/audits/WEBCENTER-AUDIT.md'
+      - 'docs/audits/APPS-CLOUD-UI-KIT-AUDIT.md'
       - '.github/workflows/report-format.yml'
   workflow_dispatch:
 permissions:
@@ -44,6 +45,13 @@ jobs:
           libreoffice -env:UserInstallation=file:///tmp/pqc-webcenter-profile --headless --convert-to pdf --outdir test-output/report/webcenter/render test-output/report/webcenter/r001/PQC_Audit_Report.docx
           pdftoppm -r 110 -png test-output/report/webcenter/render/PQC_Audit_Report.pdf test-output/report/webcenter/render/page
           pdftotext -layout test-output/report/webcenter/render/PQC_Audit_Report.pdf test-output/report/webcenter/render/rendered-text.txt
+      - name: Format and render the Apps Cloud UI Kit assessment
+        run: |
+          /usr/bin/python3 plugins/pqc-migrator/scripts/format_report.py docs/audits/APPS-CLOUD-UI-KIT-AUDIT.md --output test-output/report/ui-kit/r001 --case-id PQC-UI-001 --revision r001 --date "5 December 2026 Asia Dubai" --subject "Apps Cloud UI Kit" --detail "Readiness Audit" --environment "Public ADF demo audit"
+          mkdir -p test-output/report/ui-kit/render
+          libreoffice -env:UserInstallation=file:///tmp/pqc-uikit-profile --headless --convert-to pdf --outdir test-output/report/ui-kit/render test-output/report/ui-kit/r001/PQC_Audit_Report.docx
+          pdftoppm -r 110 -png test-output/report/ui-kit/render/PQC_Audit_Report.pdf test-output/report/ui-kit/render/page
+          pdftotext -layout test-output/report/ui-kit/render/PQC_Audit_Report.pdf test-output/report/ui-kit/render/rendered-text.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

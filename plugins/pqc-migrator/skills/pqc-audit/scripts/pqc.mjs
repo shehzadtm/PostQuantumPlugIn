@@ -14,7 +14,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 // Bump when detection changes, so validate can tell "newly detectable" from "regression".
-const RULES_VERSION = 2;
+const RULES_VERSION = 3;
 
 // ---------------------------------------------------------------------------
 // Rules. Severity reflects quantum exposure:
@@ -237,6 +237,7 @@ const TEXT_EXT = new Set([
   '.sh', '.bash', '.zsh', '.ps1', '.yaml', '.yml', '.json', '.jsonc', '.toml', '.ini', '.conf', '.cfg', '.cnf', '.xml',
   '.gradle', '.properties', '.security', '.tf', '.tfvars', '.hcl', '.env', '.pem', '.key', '.crt', '.cer', '.pub', '.csr', '.sql',
   '.dockerfile', '.gemspec', '.csproj',
+  '.jsp', '.jspx', '.jsff', '.jpr', '.jws', '.cpx', '.wsdl', '.html', '.xhtml',
 ]);
 const TEXT_NAMES = new Set([
   'Dockerfile', 'Containerfile', 'Makefile', 'Caddyfile', 'go.mod', 'Pipfile', 'Gemfile', 'pom.xml', 'Cargo.toml',

@@ -1,0 +1,33 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+fs.mkdirSync('test-output',{recursive:true});
+const dir=fs.mkdtempSync(path.resolve('test-output/adf-ui-'));
+const scanner=path.resolve('plugins/pqc-migrator/skills/pqc-audit/scripts/pqc.mjs');
+const run=(...args)=>spawnSync(process.execPath,[scanner,...args],{encoding:'utf8',timeout:60000,env:{...process.env,GIT_CEILING_DIRECTORIES:dir}});
+const extensions=['jsp','jspx','jsff','jpr','jws','cpx','wsdl','html','xhtml'];
+for(const ext of extensions){
+  const repo=path.join(dir,ext);fs.mkdirSync(repo);
+  const file=path.join(repo,'sample.'+ext);
+  fs.writeFileSync(file,'<page xmlns="http://xmlns.oracle.com/adf/faces/rich">\n<algorithm>RSA</algorithm>\n</page>\n');
+  let r=run('scan',repo);assert.equal(r.status,0,r.stderr);
+  const f=JSON.parse(fs.readFileSync(path.join(repo,'pqc-audit/findings.json'),'utf8'));
+  assert.equal(f.rulesVersion,3);assert.equal(f.filesScanned,1);
+  assert.deepEqual(f.findings.map(x=>[x.rule,x.file,x.line]),[['rsa','sample.'+ext,2]]);
+  assert.equal(run('validate',repo).status,1);
+  fs.writeFileSync(file,'<page xmlns="http://xmlns.oracle.com/adf/faces/rich">\n<!-- RSA documentation only -->\n</page>\n');
+  assert.equal(run('validate',repo).status,0);
+  console.log('PASS '+ext+': detects crypto, ignores namespace/comment, validates removal');
+}
+const repo=path.join(dir,'upgrade');fs.mkdirSync(repo);
+fs.writeFileSync(path.join(repo,'Clean.java'),'class Clean {}\n');
+assert.equal(run('scan',repo).status,0);
+const baselineFile=path.join(repo,'pqc-audit/findings.json');
+const baseline=JSON.parse(fs.readFileSync(baselineFile,'utf8'));baseline.rulesVersion=2;
+const old=JSON.stringify(baseline);fs.writeFileSync(baselineFile,old);
+fs.writeFileSync(path.join(repo,'view.jsff'),'<algorithm>RSA</algorithm>\n');
+assert.equal(run('validate',repo).status,1);
+assert.equal(fs.readFileSync(baselineFile,'utf8'),old);
+assert.match(fs.readFileSync(path.join(repo,'pqc-audit/validation.md'),'utf8'),/newly detectable/);
+console.log('PASS rules upgrade: new UI finding fails validation without erasing the baseline');
