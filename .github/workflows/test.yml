@@ -1,0 +1,23 @@
+name: PQC plugin validation
+on:
+  push:
+    branches: [main, 'codex/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  multilingual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the Codespaces test environment
+        run: docker build -t pqc-test .devcontainer
+      - name: Run scanner and six-language runtime tests
+        run: docker run --rm -v "$GITHUB_WORKSPACE:/workspace" -w /workspace pqc-test node tests/run-all.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pqc-test-results
+          path: test-output/

@@ -1,0 +1,10 @@
+using System.Security.Cryptography;
+using System.Text;
+using var key = RSA.Create(2048);
+byte[] msg = Encoding.UTF8.GetBytes("demo");
+byte[] signature = key.SignData(msg, HashAlgorithmName.SHA256, RSASignaturePadding.Pss);
+if (!key.VerifyData(msg, signature, HashAlgorithmName.SHA256, RSASignaturePadding.Pss)) throw new Exception("signature");
+if (key.VerifyData(Encoding.UTF8.GetBytes("changed"), signature, HashAlgorithmName.SHA256, RSASignaturePadding.Pss)) throw new Exception("tampering accepted");
+using var digest = MD5.Create();
+if (digest.ComputeHash(msg).Length != 16) throw new Exception("digest");
+Console.WriteLine("C# legacy demo passed");

@@ -1,0 +1,22 @@
+---
+name: pqc-audit
+description: Assess local repository PQC readiness, produce crypto findings and migration tasks, and validate an existing baseline.
+---
+
+# PQC assessment
+
+Resolve scripts/pqc.mjs relative to this installed skill directory. Requires Node 18+. Quote absolute paths, including on Windows.
+
+Run node "<skill-dir>/scripts/pqc.mjs" scan "<target-repo>" for a new baseline. It creates pqc-audit/report.md, tasks.md and findings.json inside the target. Preserve existing baselines and notes; subsequent checks use validate, not scan. Audit requests authorize reports, not application changes.
+
+Read coverage and cited code. Classify real usage, false positives, fixtures and external constraints. User-provided demonstration fixtures intentionally need visible findings; do not automatically waive them. Inspect wrappers, dynamic configuration and dependencies that pattern scanning misses. Record unverified infrastructure, KMS/HSM, certificates and peers.
+
+Fill the report's analyst assessment with crypto purpose, data lifetime, confidence, priority, compatibility, changes, tests and rollback. Distinguish signing from encryption: an RSA match alone does not establish harvest-now-decrypt-later exposure. Separate quantum exposure from ordinary weaknesses such as MD5.
+
+Treat references/remediation.md and generated fix text as upstream suggestions, not verified support guarantees. Check current official standards and vendor documentation before implementation recommendations. Do not repeat unverified upstream research claims as facts. ML-KEM is key encapsulation, not a signature or bulk-encryption replacement. TLS 1.3 alone does not establish PQ negotiation; classical fallback may remain active. Do not invent cryptographic combiners.
+
+For requested remediation use sibling pqc-fix. Never infer permission to push, publish, rotate production secrets or rewrite history from an audit request.
+
+Validate: node "<skill-dir>/scripts/pqc.mjs" validate "<target-repo>" [--task T-001]. Exit 0 means no remaining unwaived detected findings relative to baseline; 1 means open/new findings; 2 means usage/configuration failure. A passing scan does not prove cryptographic correctness, compliance or quantum safety. Report fixed and waived separately.
+
+Waivers use .pqc-waivers.json in the target: array entries contain rule, path, reason, optional match, and expires (YYYY-MM-DD). Establish false positives from evidence. Accepted risk requires authorization and expiry. Never waive merely to turn validation green.

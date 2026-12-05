@@ -1,0 +1,17 @@
+{
+  "name": "PQC Migrator multilingual tests",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "postCreateCommand": "node --version && python3 --version && javac -version && dotnet --version",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "redhat.java",
+        "ms-dotnettools.csharp",
+        "ms-vscode.cpptools"
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "pqc-local",
+  "interface": { "displayName": "Local PQC Plugins" },
+  "plugins": [{
+    "name": "pqc-migrator",
+    "source": { "source": "local", "path": "./plugins/pqc-migrator" },
+    "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+    "category": "Productivity"
+  }]
+}

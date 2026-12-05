@@ -1,1 +1,32 @@
-# PostQuantumPlugIn
+# PQC Migrator for Codex — local preview 0.1.0
+
+Adapted from areai51/PQC-Migrator commit c93218fbfd4508892523ea25a5992f56503ed3e3. All work stays local. The untouched checkout is in upstream/.
+
+## Install
+
+1. Keep this complete project folder and open it in Codex.
+2. Restart Codex to discover .agents/plugins/marketplace.json.
+3. In Plugins select **Local PQC Plugins**, then install **PQC Migrator**.
+4. Start a new chat in this project and select the plugin.
+5. Ask: **Use PQC Migrator to audit only sample-repo. Keep intentional findings visible; write the assessment and do not fix code.**
+
+Local marketplace availability depends on client and policy. Actual UI installation remains an acceptance check; creating the package is not proof it is installed. If the source does not appear, record the client version and Plugins screen. Do not edit plugin caches manually. A direct fallback test is to ask Codex to read plugins/pqc-migrator/skills/pqc-audit/SKILL.md and audit sample-repo; that is not an installation test.
+
+This package uses the supported .codex-plugin/plugin.json compatibility manifest. Packaging reference: https://developers.openai.com/plugins/build/plugins
+
+## Tests (Node 18+)
+
+Run from the project root:
+
+    node sample-repo/legacy-crypto.mjs
+    node plugins/pqc-migrator/skills/pqc-audit/scripts/pqc.mjs scan sample-repo
+    node plugins/pqc-migrator/skills/pqc-audit/scripts/pqc.mjs validate sample-repo
+    node tests/integration.mjs
+
+Scan creates/overwrites a baseline; thereafter use validate. The deliberate sample should fail validation with open RSA and weak-hash findings. This is expected. No keys are saved and no network requests are made. Do not deploy these samples.
+
+Multilingual source fixtures are in language-samples/. They are static scanner inputs and runnable examples where dependencies are available, not PQ replacements. See docs/BUILD-AND-FEASIBILITY.md and test-output/ for evidence.
+
+## Full six-language execution
+
+Run `node tests/run-all.mjs` in the supplied Codespace. See docs/CODESPACES.md and docs/TEST-RESULTS.md. The runner reports missing runtimes as gaps, not passes.

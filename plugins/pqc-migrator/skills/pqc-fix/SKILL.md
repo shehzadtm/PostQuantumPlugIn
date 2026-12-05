@@ -1,0 +1,16 @@
+---
+name: pqc-fix
+description: Implement requested PQC remediation tasks, run application tests and baseline validation, and record compatibility blockers.
+---
+
+# Supervised remediation
+
+Read sibling ../pqc-audit/SKILL.md first. Resolve its scanner relative to this skill. Review target tasks, runtime, application purpose and working tree; preserve unrelated user changes. If no baseline exists, audit first.
+
+For authorized tasks establish application test results before edits. Confirm actual runtime APIs and current official vendor guidance. Upstream fix text is advisory. Distinguish key encapsulation, signatures, transport, storage and non-security checksums; never blindly replace RSA with ML-KEM or invent hybrid constructions.
+
+Make scoped changes preserving required peer compatibility and data formats. Plan deployment, key lifecycle and rollback before production migration. Ask only for material missing decisions or actions beyond existing authorization. Run functional tests including tampering/verification failure where relevant, then node "<audit-skill-dir>/scripts/pqc.mjs" validate "<target>" --task T-001. Syntax checks alone are not functional verification.
+
+Retry failed changes at most three times, record blockers and continue independent tasks. Revert only your own failed changes. Do not rescan to erase the baseline, rename literals to evade detection, or waive accepted risk without authorization and expiry. Production key rotation, history rewriting, publishing and pushes need authorization for those actions.
+
+Finish with full application tests and full scanner validation. Report fixed, waived, open and blocked items separately, failures and external checks outstanding. Validator-updated checkboxes can include waivers; checked does not always mean remediated. Never claim quantum safety solely from passing validation.

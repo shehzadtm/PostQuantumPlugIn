@@ -1,0 +1,5 @@
+test-output/
+**/bin/
+**/obj/
+**/__pycache__/
+*.class
