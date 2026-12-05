@@ -7,6 +7,7 @@ on:
       - 'plugins/pqc-migrator/assets/**'
       - 'tests/report-format.test.py'
       - 'docs/audits/ORACLE-SAMPLE-REVIEW.md'
+      - 'docs/audits/WEBCENTER-AUDIT.md'
       - '.github/workflows/report-format.yml'
   workflow_dispatch:
 permissions:
@@ -36,6 +37,13 @@ jobs:
           pdftotext -layout test-output/report/final-render/PQC_Audit_Report.pdf test-output/report/final-render/rendered-text.txt
           fc-match 'Oracle Sans' > test-output/report/font-resolution.txt
           fc-match 'Arial' >> test-output/report/font-resolution.txt
+      - name: Format and render the complete Webcenter assessment
+        run: |
+          /usr/bin/python3 plugins/pqc-migrator/scripts/format_report.py docs/audits/WEBCENTER-AUDIT.md --output test-output/report/webcenter/r001 --case-id PQC-WCC-001 --revision r001 --date "5 December 2026 Asia Dubai" --subject "Webcenter" --detail "Readiness Audit" --environment "Public sample static audit"
+          mkdir -p test-output/report/webcenter/render
+          libreoffice -env:UserInstallation=file:///tmp/pqc-webcenter-profile --headless --convert-to pdf --outdir test-output/report/webcenter/render test-output/report/webcenter/r001/PQC_Audit_Report.docx
+          pdftoppm -r 110 -png test-output/report/webcenter/render/PQC_Audit_Report.pdf test-output/report/webcenter/render/page
+          pdftotext -layout test-output/report/webcenter/render/PQC_Audit_Report.pdf test-output/report/webcenter/render/rendered-text.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
