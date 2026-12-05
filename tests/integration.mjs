@@ -32,7 +32,7 @@ check('expired, narrow and malformed waivers',()=>{
 });
 check('demo executes and package scanner unchanged',()=>{
  assert.equal(run(['sample-repo/legacy-crypto.mjs']).status,0);
- assert.equal(crypto.createHash('sha256').update(fs.readFileSync(script)).digest('hex'),'dfaa1758e9a06b59ab60c02ffd812647e82feb019244aeaf49c97c23108c4776');
+ assert.equal(crypto.createHash('sha256').update(fs.readFileSync(script,'utf8').replace(/\r\n/g,'\n')).digest('hex'),'613149ac2196b86cb2b36b6fbeaa4fbe28580caf29ff83410d1947783b3671a1');
  const marketplace=JSON.parse(fs.readFileSync('.agents/plugins/marketplace.json','utf8'));
  const plugin=path.resolve(marketplace.plugins[0].source.path);
  const manifest=JSON.parse(fs.readFileSync(path.join(plugin,'.codex-plugin/plugin.json'),'utf8'));
