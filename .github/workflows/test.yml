@@ -15,9 +15,10 @@ jobs:
       - name: Build the Codespaces test environment
         run: docker build -t pqc-test .devcontainer
       - name: Run scanner and six-language runtime tests
-        run: docker run --rm -v "$GITHUB_WORKSPACE:/workspace" -w /workspace pqc-test node tests/run-all.mjs
+        run: docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp -v "$GITHUB_WORKSPACE:/workspace" -w /workspace pqc-test node tests/run-all.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pqc-test-results
           path: test-output/
+
