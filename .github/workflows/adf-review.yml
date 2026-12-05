@@ -1,0 +1,37 @@
+name: ADF review and report validation
+on:
+  push:
+    branches: [main, 'codex/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install report dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libreoffice-writer poppler-utils python3-lxml
+      - name: Validate evidence and report contracts
+        run: |
+          /usr/bin/python3 tests/adf-evidence.test.py
+          /usr/bin/python3 tests/report-format.test.py
+      - name: Create complete reports and render every page
+        run: |
+          for name in ADF-CORPUS APPS-CLOUD-UI-KIT; do
+            /usr/bin/python3 plugins/pqc-migrator/scripts/format_report.py "docs/audits/$name-030.md" --output "test-output/adf-review/$name/document" --case-id "PQC-$name-030" --revision r003 --date "5 December 2026 Asia Dubai" --subject "$name" --detail "Cryptography and Security Review" --environment "Static source review"
+            mkdir -p "test-output/adf-review/$name/render"
+            libreoffice -env:UserInstallation=file:///tmp/pqc-030-profile --headless --convert-to pdf --outdir "test-output/adf-review/$name/render" "test-output/adf-review/$name/document/PQC_Audit_Report.docx"
+            pdftoppm -r 100 -png "test-output/adf-review/$name/render/PQC_Audit_Report.pdf" "test-output/adf-review/$name/render/page"
+            pdftotext -layout "test-output/adf-review/$name/render/PQC_Audit_Report.pdf" "test-output/adf-review/$name/render/text.txt"
+          done
+          fc-match 'Oracle Sans' > test-output/adf-review/font-resolution.txt
+          fc-match 'Arial' >> test-output/adf-review/font-resolution.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adf-review-evidence
+          path: test-output/adf-review/

@@ -26,3 +26,5 @@ For Oracle WebCenter, ADF or WebLogic 12.2.1.4 on Java 8, read references/oracle
 For every completed audit, use sibling pqc-report to produce the full Markdown report and an FMW-styled Word copy by default. Preserve all findings, evidence, counts, caveats and recommendations. Only an explicit user format override changes this default. If Word generation or rendering is unavailable, retain the full Markdown report and disclose the limitation; never claim an unproduced or unverified deliverable.
 
 For ADF UI, JSF, JDeveloper or packaged demo repositories, read references/adf-ui.md. Inventory modules, UI pages and archive contents before interpreting zero findings.
+
+For requested ADF security or cross-layer PQ assessments, use sibling pqc-adf-security. Order findings as cryptography/PQC, security, then other practices. Each finding needs a pinned source line/XML locator, affected role/resource/operation, correction, cited versioned requirement, tests and rollback. Keep proposed corrections separate from applied fixes.

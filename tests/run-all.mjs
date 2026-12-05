@@ -8,6 +8,7 @@ function check(name,cmd,args){const r=spawnSync(cmd,args,{encoding:'utf8',env,ti
 check('upstream-regression',process.execPath,['--test','plugins/pqc-migrator/test/pqc.test.mjs']);
 check('multilingual-scanner',process.execPath,['tests/integration.mjs']);
 check('adf-ui-coverage',process.execPath,['tests/adf-ui.mjs']);
+check('adf-metadata',process.execPath,['tests/adf-metadata.mjs']);
 check('original-demo',process.execPath,['sample-repo/legacy-crypto.mjs']);
 for(const kind of ['legacy','control']){
 check('javascript-'+kind,process.execPath,['language-samples/javascript/'+kind+'/crypto.mjs']);

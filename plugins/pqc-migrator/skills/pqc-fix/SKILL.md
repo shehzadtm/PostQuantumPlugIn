@@ -16,3 +16,5 @@ Retry failed changes at most three times, record blockers and continue independe
 Finish with full application tests and full scanner validation. Report fixed, waived, open and blocked items separately, failures and external checks outstanding. Validator-updated checkboxes can include waivers; checked does not always mean remediated. Never claim quantum safety solely from passing validation.
 
 For every completed remediation review, use sibling pqc-report to produce the full Markdown report and an FMW-styled Word copy by default, preserving all fixed, waived, open and blocked items and validation limits. Honor an explicit user format override. If Word generation or rendering is unavailable, retain Markdown and disclose the limitation.
+
+For ADF changes, use sibling pqc-adf-security evidence and correction requirements. Link each patch to its finding and versioned reference. Require server-side authorization and cross-record negative tests where relevant; never infer access control from hidden controls. Unknown provider/runtime compatibility blocks automatic cryptographic replacement.

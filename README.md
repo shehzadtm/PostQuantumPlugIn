@@ -1,6 +1,6 @@
-# PQC Migrator for Codex — local preview 0.1.0
+# PQC Migrator for Codex â€” preview 0.3.0
 
-Adapted from areai51/PQC-Migrator commit c93218fbfd4508892523ea25a5992f56503ed3e3. All work stays local. The untouched checkout is in upstream/.
+Adapted from areai51/PQC-Migrator commit c93218fbfd4508892523ea25a5992f56503ed3e3. The original licence and scanner attribution are retained. This repository contains the adapted plugin and synthetic test fixtures.
 
 ## Install
 
@@ -44,3 +44,11 @@ Use `pqc-report` to format a complete audit in the supplied FMW RCA visual style
 The scanner now includes JSP, JSPX, JSFF, JPR, JWS, CPX, WSDL, HTML and XHTML. Rules version 3 signals this expanded detection surface; existing baselines remain valid for validation, with a newly detectable warning. Algorithm matching and upstream advisory text are otherwise unchanged. Added ADF UI guidance covers module/data provenance, archive boundaries, active endpoints versus XML namespaces, JSF/ADF authorization and dependency/version evidence.
 
 Run `node tests/adf-ui.mjs` for nine extension tests and a baseline-upgrade regression. This is pattern coverage, not semantic ADF analysis or a live Oracle deployment test. Complete Markdown and FMW-styled Word reports remain the default. Earlier test records describing an unchanged scanner refer to releases before 0.2.1.
+
+## Version 0.3.0
+
+Adds the pqc-adf-security skill, 18 additional source extensions, structural evidence collection, pinned source-line finding validation and complete ADF corpus and UI Kit reviews. Python 3.9+ with lxml is required for the new collector; the original scanner uses Node 18+. Install Python dependencies in an isolated environment if missing.
+
+For an existing pqc-local marketplace installation, refresh with `codex plugin add pqc-migrator@pqc-local`, then restart Codex and confirm version 0.3.0. Keep the marketplace source folder available. Do not manually edit the installed cache.
+
+Reports: docs/audits/ADF-CORPUS-030.md and docs/audits/APPS-CLOUD-UI-KIT-030.md. Corrections are proposals; Oracle deployment and PQ handshakes remain untested. The skill extends the original plugin and does not retrain the model.
