@@ -129,7 +129,21 @@ def generate(source,output,template,case_id,revision,date,subject="Repository As
     pbody=old[35]; headings={1:old[34],2:old[34],3:old[36]};table=old[38]
     cover_values=['Cryptography & Security Review',subject,detail,'CSS Post-Quantum Cryptography and Security Auditor','Technical assessment',date+'   Version '+revision+'   Case '+case_id]
     for p,s in zip(cover,cover_values):set_text(p,s)
-    set_text(cover[9],'Draft and unreviewed')
+    # Leave enough room for a generic title and multi-language subject without
+    # spilling the cover status onto a second, otherwise empty page.
+    for index,p in enumerate(cover[:3]):
+        props=p.find(q('pPr'))
+        spacing=props.find(q('spacing'))
+        if spacing is None:spacing=E.SubElement(props,q('spacing'))
+        spacing.set(q('before'),'3500' if index==0 else '0')
+        spacing.set(q('after'),'120')
+        for run in p.findall('.//'+q('r')):
+            rp=run.find(q('rPr'))
+            if rp is None:rp=E.SubElement(run,q('rPr'))
+            for child in list(rp):
+                if child.tag in {q('sz'),q('szCs')}:rp.remove(child)
+            E.SubElement(rp,q('sz')).set(q('val'),'56' if index<2 else '48')
+    set_text(cover[9],'Prepared for stakeholder review')
     for x in list(body):body.remove(x)
     for x in cover:body.append(x)
     semantic=[];nodes=[]

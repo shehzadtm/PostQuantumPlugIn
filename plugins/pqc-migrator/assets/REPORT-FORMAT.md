@@ -1,4 +1,6 @@
-# ADF table based report standard
+# Generic CSS table based report standard
+
+From 0.5.0 the same skeleton and neutral Word template apply to every supported language. ADF-specific content is included only when relevant. Local-only evidence uses file, line and hash, never an invented GitHub link. The cover has explicit spacing and type sizes to accommodate generic titles without an extra status-only page.
 
 Version 0.4.0 adapts the skeleton of the user-supplied configuration review: document control, executive overview, scope and rating legend, grouped findings/corrections tables, detailed evidence tables and complete supporting context. Only the skeleton is reused. The private reference, customer information, contacts, topology and screenshots are not distributed.
 

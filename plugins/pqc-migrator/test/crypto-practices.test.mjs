@@ -36,6 +36,9 @@ const controls=[
  ['randomized Java IV','byte[] iv = new byte[16];\nrandom.nextBytes(iv);\nCipher c = Cipher.getInstance("AES/CBC/PKCS5Padding");\nc.init(Cipher.ENCRYPT_MODE, key, new IvParameterSpec(iv));'],
  ['keystore','const AES_KEY = loadKey("secret-ref");'],
  ['generated key buffer','let mut key = [0u8; 32];\nrand_bytes(&mut key).unwrap();'],
+ ['display labels','println!("Generated lengths -> DES/ECB, AES/ECB, RSA(1024/PKCS1)");'],
+ ['ADF key metadata','PrimaryKey="true"\ncredentialStoreKey="connectionRef"\nuseBindValuesInFindByKey="true"\n<defaults changeEventPolicy="ppr" useBindValuesInFindByKey="true"/>'],
+ ['generic lookup key','const key = "menu-theme";'],
  ['comments','// Cipher::aes_128_ecb();\n/* Rsa::generate(1024);\nCipher::aes_128_ecb(); */\n# AES.new(key, AES.MODE_ECB)'],
  ['standard PQ names','ML-KEM-768\nML-DSA-65\nX25519MLKEM768'],
 ];

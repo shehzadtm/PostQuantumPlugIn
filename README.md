@@ -1,4 +1,4 @@
-# CSS Oracle ADF Post-Quantum Cryptography & Security Auditor 0.4.0
+# CSS Post-Quantum Cryptography & Application Security Auditor 0.5.0
 
 Adapted from areai51/PQC-Migrator commit c93218fbfd4508892523ea25a5992f56503ed3e3. The original licence and scanner attribution are retained. This repository contains the adapted plugin and synthetic test fixtures.
 
@@ -68,3 +68,14 @@ Refresh an existing installation with `codex plugin add pqc-migrator@pqc-local`,
 Version 0.4.0 uses a customer-neutral configuration-review skeleton: document control, executive overview, scope/rating legend, findings with proposed corrections, complete detail tables and supporting context. Ratings are Critical, Serious, Medium and Low. Evidence status and fix status are separate. The private example document is not bundled. The technical install identifier remains pqc-migrator.
 
 Current tabulated demonstrations are docs/audits/ADF-CORPUS-040.md and docs/audits/APPS-CLOUD-UI-KIT-040.md. tabulate_findings.py requires reviewed records with severity and severity_basis, and preserves complete supporting context. format_report.py supplies readable tables, severity fills and clickable source hyperlink fields.
+
+
+## Version 0.5.0
+
+Adds six separately tested checks: symmetric ECB, RSA PKCS#1 v1.5 encryption padding, RSA below 2048 bits, embedded cryptographic keys, static CBC IV and static GCM nonce. Keeps quantum exposure separate from classical weaknesses. The installed plugin bundles review/correction guidance, an incorporation register in this distribution, source references with offline/online modes, generic CSS Word tables, a local scanner-to-report adapter, and authenticated-encryption correction examples.
+
+New detection remains lexical and limited to tested API patterns. ADF metadata such as PrimaryKey and credentialStoreKey is not a cryptographic key finding. Cross-layer authorization review is agent-guided, not an automatic full call graph. Application deployment, real PQ handshakes, production key migration and all-path record authorization remain outside fixture test claims. OIM is excluded.
+
+The scanner supports the existing multilingual extension inventory. Runtime fixtures cover Java, Python, JavaScript, C, C++, C# and now Rust; this does not imply complete semantic analysis or automatic fixes for each language. Read docs/INCORPORATION-REGISTER.md and docs/RELEASE-050-STAGES.md for the exact incorporation and verification record. Suggestions, corrections, additional fixtures and new framework evidence are welcome.
+
+For an existing local marketplace pointing to this folder, use `codex plugin add pqc-migrator@pqc-local`, restart Codex and verify 0.5.0. New users extract the complete distribution, run `codex plugin marketplace add "<extracted-folder>"` then `codex plugin add pqc-migrator@pqc-local`. Preserve the extracted source folder. Technical ID remains pqc-migrator; no ChatGPT public-gallery listing is claimed.

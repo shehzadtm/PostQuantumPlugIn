@@ -22,3 +22,5 @@ For ADF changes, use sibling pqc-adf-security evidence and correction requiremen
 ## Reusable review knowledge and offline mode
 
 Read ../pqc-audit/references/review-and-corrections.md for interpretation, cross-layer tracing, correction acceptance and offline/online reference handling. This is bundled guidance, not automated whole-program authorization analysis. Honor plugin-only requests without browsing.
+
+For a concrete AEAD correction shape inspect examples/aead-envelope.mjs. Its bundled test ../../test/aead-fix.test.mjs verifies round trips, altered ciphertext/tag/nonce/AAD, wrong keys and envelope errors. Adapt key retrieval, nonce policy, limits and data migration to the application; this is not an automatic RSA-to-PQ conversion.

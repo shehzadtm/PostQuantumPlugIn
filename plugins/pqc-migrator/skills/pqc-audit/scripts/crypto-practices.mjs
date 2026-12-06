@@ -29,20 +29,24 @@ export function codeLines(content) {
 
 export function inspectPractices(content) {
   const lines=codeLines(content), hits=new Map(), sensitive=new Set();
+  const hasCrypto=/\b(?:Cipher|AES|DES|SecretKeySpec|HMAC|encrypt|decrypt|encrypt_init|createCipheriv)\b|Cipher::|aes_\d|RSA|Rsa::/.test(lines.join('\n'));
   const add=(i,id)=>{if(!hits.has(i))hits.set(i,new Set());hits.get(i).add(id);};
   const ivs=new Map(), rsaVars=new Set(), encrypters=new Set();
   lines.forEach((s,i)=>{
     if(s.length>2000)return;
     // Restrict to cryptographic variable names assigned literal data, not getenv/load calls.
     const key=/\b([A-Za-z_]\w*(?:KEY|Key|key)|key)\b\s*(?:\[[^\]]*\])?\s*(?::[^=]+)?=\s*(?:b?["'][^"']+["']|(?:new\s+byte\s*\[\s*\]\s*)?\{\s*(?:0x[\da-f]+|\d+)|&?\[\s*\d+(?:u8)?\s*[;,])/i.exec(s);
-    if(key){
+    const keyName=key&&(/^(?:key|(?:\w+_)?(?:AES|DES|ENCRYPTION|SYMMETRIC|SECRET|CRYPTO)_?KEY)$/i.test(key[1])||/^(?:aes|des|encryption|symmetric|secret|crypto)Key$/.test(key[1]));
+    const codeDeclaration=!/^\s*</.test(s)&&!/^\s*(?:PrimaryKey|ForeignKey|credentialStoreKey|useBindValuesInFindByKey)\s*=/i.test(s);
+    const cryptoContext=key&&!/^key$/i.test(key[1])||hasCrypto;
+    if(key&&keyName&&codeDeclaration&&cryptoContext){
       const later=lines.slice(i+1,i+5), fill=l=>new RegExp('(?:nextBytes|rand_bytes)\\(\\s*(?:&mut\\s+)?'+key[1]+'\\b').test(l);
       const firstUse=later.findIndex(l=>new RegExp('\\b'+key[1]+'\\b').test(l));
       const filledAfter=firstUse>=0&&fill(later[firstUse]);
       if(!filledAfter){add(i,'hardcoded-crypto-key');sensitive.add(i);}
     }
     if(/new\s+SecretKeySpec\s*\(\s*(?:["'][^"']+["']|new\s+byte\s*\[\s*\]\s*\{)/.test(s)){add(i,'hardcoded-crypto-key');sensitive.add(i);}
-    if(/(?:AES|DES(?:ede)?|RC2|Blowfish)\/ECB\b|\b(?:EVP_)?(?:aes_\d+|des(?:_ede3?)?)_ecb\s*\(|\bMODE_ECB\b|\bCipherMode\.ECB\b|\b(?:aes-\d+|des)-ecb\b/i.test(s))add(i,'symmetric-ecb');
+    if(/getInstance\(\s*["'](?:AES|DES(?:ede)?|RC2|Blowfish)\/ECB\b|\b(?:EVP_)?(?:aes_\d+|des(?:_ede3?)?)_ecb\s*\(|\bMODE_ECB\b|\bCipherMode\.ECB\b|createCipheriv\(\s*["'](?:aes-\d+|des)-ecb\b/i.test(s))add(i,'symmetric-ecb');
     const enc=/\b(\w+)\s*=\s*(?:openssl::encrypt::)?Encrypter::new/.exec(s);if(enc)encrypters.add(enc[1]);
     if(/Cipher\.getInstance\(\s*["']RSA\/[^"']*\/PKCS1Padding["']/.test(s)||/\bRSA_PKCS1_PADDING\b/.test(s)&&/RSA_(?:public_encrypt|private_decrypt)/.test(s)||[...encrypters].some(v=>s.includes(v+'.set_rsa_padding(Padding::PKCS1)')))add(i,'rsa-pkcs1-encryption');
     const j=/\b(\w+)\s*=\s*KeyPairGenerator\.getInstance\(\s*["']RSA["']/.exec(s);if(j)rsaVars.add(j[1]);
