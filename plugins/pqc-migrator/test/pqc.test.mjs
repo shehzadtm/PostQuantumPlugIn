@@ -71,7 +71,7 @@ test('invalid waiver is a usage error', () => {
   assert.equal(run(dir, 'scan').status, 2);
 });
 
-test('hybrid group with classical fallback on the same line is the fix, not a finding', () => {
+test('hybrid groups stay exempt but a separate P-256 fallback retains policy priority', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pqc-hybrid-'));
   fs.writeFileSync(path.join(dir, 'nginx.conf'), 'ssl_protocols TLSv1.3;\nssl_ecdh_curve X25519MLKEM768:X25519;\n');
   fs.writeFileSync(path.join(dir, 'a.js'), "tls.createServer({ ecdhCurve: 'X25519MLKEM768:X25519', minVersion: 'TLSv1.3' });\n");
@@ -79,7 +79,7 @@ test('hybrid group with classical fallback on the same line is the fix, not a fi
   fs.writeFileSync(path.join(dir, 'c.conf'), 'ssl_ecdh_curve X25519:prime256v1;\n');
   assert.equal(run(dir, 'scan').status, 0);
   const hits = load(dir).findings.map((f) => `${f.rule}@${f.file}`);
-  assert.deepEqual(hits.sort(), ['ec-curve@c.conf', 'x25519@c.conf']);
+  assert.deepEqual(hits.sort(), ['ec-p256-policy@b.go', 'ec-p256-policy@c.conf', 'x25519@c.conf']);
 });
 
 test('committed PEM key yields only the private-key task', () => {
@@ -114,7 +114,8 @@ test('labeled corpus: every case gets exactly its expected rules, and every rule
   }).filter(Boolean);
   assert.deepEqual(wrong, []);
   const covered = new Set(CASES.flatMap(([, , want]) => want));
-  for (const r of rules) if (r.id !== 'private-key') assert.ok(covered.has(r.id), `no corpus case for rule ${r.id}`);
+  // PEM-only rules have parsed artifact fixtures in elliptic-policy.test.mjs.
+  for (const r of rules) if (!['private-key','ec-p256-ca'].includes(r.id)) assert.ok(covered.has(r.id), `no corpus case for rule ${r.id}`);
 });
 
 test('scanner never excludes the repo it was copied into or sits next to (fail-open)', () => {

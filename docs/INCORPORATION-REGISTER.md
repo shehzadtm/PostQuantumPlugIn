@@ -16,3 +16,7 @@ Release 0.5.0 builds on areai51/PQC-Migrator and preserves its attribution, inve
 | Proposed/application fixes | pqc-fix guidance and synthetic AEAD example/tests | Supervised patching. Fixture execution does not establish a production migration or ADF runtime fix. |
 
 Repo-level historical audits live in docs/audits; installed skills include reusable lessons rather than copying every historical report. Runtime ADF/WebLogic/Payara, record-level access and real PQ handshakes need an authorized environment and credentials. These remain explicit limitations, not passed tests.
+
+## Version 0.6.0 additions
+
+Chrome and GTS announcements checked 6 December 2026 are recorded in crypto-sources.json and elliptic-curve-policy.md. Rules v6 and elliptic-policy.test.mjs implement cross-language P-256 policy priority and parsed CA-role distinctions. Generic report naming is implemented in format_report.py and tested by report-naming.test.py; the CSS template and full content remain unchanged. No new model training is implied.

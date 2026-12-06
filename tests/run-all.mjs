@@ -7,6 +7,7 @@ const results=[];
 function check(name,cmd,args){const r=spawnSync(cmd,args,{encoding:'utf8',env,timeout:180000});const status=r.status===0?'PASS':r.error?.code==='ENOENT'?'UNAVAILABLE':'FAIL';const output=(r.stdout||'')+(r.stderr||'')+(r.error?.message||'');fs.writeFileSync(path.join(out,name+'.txt'),output);results.push({name,status,exit:r.status,command:[cmd,...args]});console.log(status+' '+name);return status==='PASS';}
 check('upstream-regression',process.execPath,['--test','plugins/pqc-migrator/test/pqc.test.mjs']);
 check('crypto-practices',process.execPath,['--test','plugins/pqc-migrator/test/crypto-practices.test.mjs']);
+check('elliptic-policy',process.execPath,['--test','plugins/pqc-migrator/test/elliptic-policy.test.mjs']);
 check('aead-fix-example',process.execPath,['--test','plugins/pqc-migrator/test/aead-fix.test.mjs']);
 check('multilingual-scanner',process.execPath,['tests/integration.mjs']);
 check('adf-ui-coverage',process.execPath,['tests/adf-ui.mjs']);

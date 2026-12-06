@@ -33,3 +33,7 @@ Maintain references/source-register.json and source-register.md as the ADF sourc
 ## Reusable review knowledge and offline mode
 
 Read ../pqc-audit/references/review-and-corrections.md for interpretation, cross-layer tracing, correction acceptance and offline/online reference handling. This is bundled guidance, not automated whole-program authorization analysis. Honor plugin-only requests without browsing.
+
+## P-256 policy in 0.6.0
+
+For elliptic-curve or certificate findings, read ../pqc-audit/references/elliptic-curve-policy.md. Apply the same rules across all supported languages and configuration files. Rules v6 assigns Critical policy priority to P-256 identifiers and parsed P-256 CA certificates, with explicit purpose, scope and evidence qualifications. The Chrome 2027-03-15 announcement applies to CA keys in chains; do not claim every P-256 match triggers that deadline. Other curve families remain separately classified.

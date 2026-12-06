@@ -28,9 +28,9 @@ jobs:
             if [ "$name" = "ADF-SPRING-SECURITY" ]; then suffix=042; fi
             /usr/bin/python3 plugins/pqc-migrator/scripts/format_report.py "docs/audits/$name-$suffix.md" --output "test-output/adf-review/$name/document" --case-id "PQC-$name-040" --revision r004 --date "5 December 2026 Asia Dubai" --subject "$name" --detail "Post-Quantum Cryptography and Security" --environment "Static source review"
             mkdir -p "test-output/adf-review/$name/render"
-            libreoffice -env:UserInstallation=file:///tmp/pqc-030-profile --headless --convert-to pdf --outdir "test-output/adf-review/$name/render" "test-output/adf-review/$name/document/PQC_Audit_Report.docx"
-            pdftoppm -r 100 -png "test-output/adf-review/$name/render/PQC_Audit_Report.pdf" "test-output/adf-review/$name/render/page"
-            pdftotext -layout "test-output/adf-review/$name/render/PQC_Audit_Report.pdf" "test-output/adf-review/$name/render/text.txt"
+            libreoffice -env:UserInstallation=file:///tmp/pqc-030-profile --headless --convert-to pdf --outdir "test-output/adf-review/$name/render" "test-output/adf-review/$name/document"/*.docx
+            pdftoppm -r 100 -png "test-output/adf-review/$name/render"/*.pdf "test-output/adf-review/$name/render/page"
+            pdftotext -layout "test-output/adf-review/$name/render"/*.pdf "test-output/adf-review/$name/render/text.txt"
           done
           fc-match 'Oracle Sans' > test-output/adf-review/font-resolution.txt
           fc-match 'Arial' >> test-output/adf-review/font-resolution.txt

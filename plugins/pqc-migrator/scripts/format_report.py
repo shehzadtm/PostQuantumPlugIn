@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Apply the bundled FMW visual template without summarizing Markdown content."""
-import argparse, copy, hashlib, json, re, shutil
+import argparse, copy, hashlib, json, re, shutil, uuid, unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -120,9 +120,21 @@ def make_table(template,rows):
             set_text(para,cell)
     return t
 
-def generate(source,output,template,case_id,revision,date,subject="Repository Assessment",detail="Audit Findings",environment="Repository audit"):
+def report_stem(target,revision):
+    """Portable, target-specific names; timestamp and nonce prevent download collisions."""
+    def slug(value,fallback):
+        value=unicodedata.normalize('NFKD',str(value)).encode('ascii','ignore').decode()
+        value=re.sub(r'[^A-Za-z0-9_-]+','-',value).strip('-_')[:72]
+        return value or fallback
+    target_slug=slug(target,'Target-'+hashlib.sha256(str(target).encode('utf8')).hexdigest()[:10])
+    stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    return f'{target_slug}_Cryptography-Security-Review_{stamp}_{slug(revision,"revision")}_{uuid.uuid4().hex[:8]}'
+
+def generate(source,output,template,case_id,revision,date,subject="Repository Assessment",detail="Audit Findings",environment="Repository audit",target_name=None):
     output.mkdir(parents=True,exist_ok=False)
     raw=source.read_bytes();md=raw.decode('utf-8-sig'); parsed=blocks(md)
+    target_name=target_name or (subject if subject!='Repository Assessment' else next((value for kind,value in parsed if kind=='h1'),source.stem))
+    stem=report_stem(target_name,revision)
     with ZipFile(template) as z: parts={n:z.read(n) for n in z.namelist()}
     doc=E.fromstring(parts['word/document.xml']);body=doc.find(q('body'));old=list(body)
     cover=[copy.deepcopy(x) for x in old[:10]];sect=copy.deepcopy(old[-1])
@@ -177,19 +189,22 @@ def generate(source,output,template,case_id,revision,date,subject="Repository As
     core=E.fromstring(parts['docProps/core.xml'])
     for e in core:
         if E.QName(e).localname in ['creator','lastModifiedBy']:e.text='PQC Migrator'
-        if E.QName(e).localname=='title':e.text='PQC Audit Report'
+        if E.QName(e).localname=='title':e.text=target_name+' Cryptography and Security Review'
     parts['docProps/core.xml']=E.tostring(core,xml_declaration=True,encoding='UTF-8',standalone=True)
-    target=output/'PQC_Audit_Report.docx'
-    with ZipFile(target,'w',ZIP_DEFLATED) as z:
+    target=output/(stem+'.docx')
+    markdown=output/(stem+'.md')
+    with ZipFile(target,'x',ZIP_DEFLATED) as z:
         for n,b in parts.items():z.writestr(n,b)
-    shutil.copyfile(source,output/'PQC_Audit_Report.md')
+    with markdown.open('xb') as f:f.write(raw)
     protected=[n for n in parts if n.startswith(('word/media/','word/theme/')) or n in ['word/styles.xml','word/numbering.xml','word/_rels/document.xml.rels']]
     with ZipFile(template) as z:assert all(z.read(n)==parts[n] for n in protected)
-    manifest={'source_sha256':hashlib.sha256(raw).hexdigest(),'template_sha256':hashlib.sha256(template.read_bytes()).hexdigest(),'source_blocks':len(parsed),'semantic_items':len(semantic),'semantic_content_equal':True,'markdown_byte_identical':(output/'PQC_Audit_Report.md').read_bytes()==raw,'preserved_parts':protected,'visual_qa':'PENDING','fields':'Page field retained; update requested on open; no stale TOC retained','limitations':'Template font declarations preserved; actual substitution must be recorded after rendering.'}
+    manifest={'target_name':target_name,'docx':target.name,'markdown':markdown.name,'source_sha256':hashlib.sha256(raw).hexdigest(),'template_sha256':hashlib.sha256(template.read_bytes()).hexdigest(),'source_blocks':len(parsed),'semantic_items':len(semantic),'semantic_content_equal':True,'markdown_byte_identical':markdown.read_bytes()==raw,'preserved_parts':protected,'visual_qa':'PENDING','fields':'Page field retained; update requested on open; no stale TOC retained','limitations':'Template font declarations preserved; actual substitution must be recorded after rendering.'}
     (output/'CONTENT_INTEGRITY.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
-    print(json.dumps({'docx':str(target),'semantic_items':len(semantic),'content_preserved':True}))
+    result={'docx':str(target),'markdown':str(markdown),'manifest':str(output/'CONTENT_INTEGRITY.json'),'semantic_items':len(semantic),'content_preserved':True}
+    print(json.dumps(result))
+    return result
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('--output',required=True,type=Path);p.add_argument('--template',type=Path,default=Path(__file__).resolve().parents[1]/'assets/rca-reference.docx');p.add_argument('--case-id',default='PQC-AUDIT');p.add_argument('--revision',default='r001');p.add_argument('--subject',default='Repository Assessment');p.add_argument('--detail',default='Audit Findings');p.add_argument('--environment',default='Repository audit');p.add_argument('--date',required=True,help='Explicit report date/time including timezone');a=p.parse_args()
-    generate(a.source.resolve(),a.output.resolve(),a.template.resolve(),a.case_id,a.revision,a.date,a.subject,a.detail,a.environment)
+    p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('--output',required=True,type=Path);p.add_argument('--template',type=Path,default=Path(__file__).resolve().parents[1]/'assets/rca-reference.docx');p.add_argument('--case-id',default='PQC-AUDIT');p.add_argument('--revision',default='r001');p.add_argument('--subject',default='Repository Assessment');p.add_argument('--detail',default='Audit Findings');p.add_argument('--environment',default='Repository audit');p.add_argument('--target-name',help='Repository or assessed application name for unique filenames');p.add_argument('--date',required=True,help='Explicit report date/time including timezone');a=p.parse_args()
+    generate(a.source.resolve(),a.output.resolve(),a.template.resolve(),a.case_id,a.revision,a.date,a.subject,a.detail,a.environment,a.target_name)
 if __name__=='__main__':main()

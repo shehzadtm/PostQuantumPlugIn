@@ -34,7 +34,7 @@ check('expired, narrow and malformed waivers',()=>{
 check('demo executes and maintained derivative records upstream provenance',()=>{
  assert.equal(run(['sample-repo/legacy-crypto.mjs']).status,0);
  assert.ok(fs.existsSync('docs/UPSTREAM-PROVENANCE.md'));
- assert.match(fs.readFileSync(script,'utf8'),/const RULES_VERSION = 5;/);
+ assert.match(fs.readFileSync(script,'utf8'),/const RULES_VERSION = 6;/);
  const marketplace=JSON.parse(fs.readFileSync('.agents/plugins/marketplace.json','utf8'));
  const plugin=path.resolve(marketplace.plugins[0].source.path);
  const manifest=JSON.parse(fs.readFileSync(path.join(plugin,'.codex-plugin/plugin.json'),'utf8'));

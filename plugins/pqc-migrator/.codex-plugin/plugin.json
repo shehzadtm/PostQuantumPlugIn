@@ -1,6 +1,6 @@
 {
   "name": "pqc-migrator",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Multilingual cryptography and PQ readiness auditing, Oracle ADF security tracing, supervised corrections and complete CSS reports.",
   "skills": "./skills/",
   "interface": {

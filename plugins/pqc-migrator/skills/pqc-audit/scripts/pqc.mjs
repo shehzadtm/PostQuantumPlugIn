@@ -15,11 +15,11 @@ import { fileURLToPath } from 'node:url';
 import { practiceRules, inspectPractices } from './crypto-practices.mjs';
 
 // Bump when detection changes, so validate can tell "newly detectable" from "regression".
-const RULES_VERSION = 5;
+const RULES_VERSION = 6;
 
 // ---------------------------------------------------------------------------
 // Rules. Severity reflects quantum exposure:
-//   critical  private key material committed to the repo
+//   critical  private keys; P-256 policy escalation (not proof of exploitability)
 //   high      Shor-breakable key exchange / encryption (harvest-now-decrypt-later),
 //             TLS configs that cannot negotiate a PQ key exchange, broken ciphers
 //   medium    Shor-breakable signatures, SSL/TLS 1.0/1.1, SHA-1/MD5, pre-standard PQ,
@@ -125,6 +125,20 @@ const RULES = [
     // Hybrid groups (X25519MLKEM768, mlkem768x25519…) are excluded; Kyber drafts have their own rule.
     re: /(?<![A-Za-z0-9])(?:x25519|x448)(?![-_]?(?:ml-?kem|kyber))|curve25519(?!\.signing)|\bXDH\b|crypto_box|crypto_kx|crypto_scalarmult|nacl\.(?:box|public)\b|RbNaCl::Box\b/i,
     fix: KEM_FIX,
+  },
+  {
+    id: 'ec-p256-policy', severity: 'critical', category: 'asymmetric',
+    title: 'P-256 usage or identifier (Critical by configured review policy)',
+    re: /(?<![A-Za-z0-9])(?:secp256r1|prime256v1|nist[-_ ]?p[-_]?256|p[-_]?256|CurveP256|ECC_NIST_P256|EC_SIGN_P256(?:_SHA256)?|ES256|1\.2\.840\.10045\.3\.1\.7)(?![A-Za-z0-9]|[-_]?(?:ml-?kem|kyber))/i,
+    severityBasis: 'Critical is the requested P-256 prioritization policy, not a claim of a practical break or Chrome distrust of every usage. Classify code, documentation, tests, CA and end-entity keys separately.',
+    fix: 'Identify the actual operation and deployment. Chrome announced a 2027-03-15 distrust plan for P-256 CA keys in certificate chains; code identifiers and server keys alone do not prove that condition. Inspect the full deployed chain, coordinate a replacement with the CA/provider and test renewal and client compatibility. For application signatures or key agreement, plan a supported migration appropriate to the operation. P-384/P-521 are classical interim options, not PQ algorithms. See bundled elliptic-curve-policy.md.',
+  },
+  {
+    id: 'ec-p256-ca', severity: 'critical', category: 'artifact',
+    title: 'Parsed P-256 CA certificate (Chrome chain deadline review)',
+    test: () => false, // Only a successfully parsed X.509 CA certificate can trigger this rule.
+    severityBasis: 'Critical migration priority for a parsed CA:true P-256 certificate. Active public trust, deployed chain membership and client impact remain runtime verification needed.',
+    fix: 'Inspect every CA in the deployed certificate chain. If it includes this P-256 CA, obtain and deploy a replacement chain without P-256 CA keys before 2027-03-15, following the Chrome announcement. Verify browser trust, alternate chains, automated renewals and pins. A repository certificate may be a fixture or unused. Do not edit certificate text or merely change the leaf key. Hybrid key exchange does not replace CA signature migration.',
   },
   {
     id: 'ec-curve', hybridFallbackOk: true, severity: 'high', category: 'asymmetric', suppressedBy: ['ecdsa', 'ecdh', 'eddsa'],
@@ -368,17 +382,19 @@ function ruleHits(rule, text, base) {
 function certFindings(rel, content, lineOf) {
   const out = [];
   for (const m of content.matchAll(CERT_BLOCK_RE)) {
-    let key, what;
+    let key, what, cert;
     try {
-      if (m[1] === 'CERTIFICATE') { key = new X509Certificate(m[0]).publicKey; what = 'X.509 certificate'; }
+      if (m[1] === 'CERTIFICATE') { cert = new X509Certificate(m[0]); key = cert.publicKey; what = cert.ca ? 'X.509 CA certificate' : 'X.509 end-entity certificate'; }
       else { key = createPublicKey(m[0]); what = 'public key'; }
     } catch { continue; } // unparseable or a PQ algorithm this Node build doesn't know
-    const rule = KEYTYPE_RULE[key.asymmetricKeyType];
+    let rule = KEYTYPE_RULE[key.asymmetricKeyType];
     if (!rule) continue;
     const d = key.asymmetricKeyDetails || {};
+    const p256 = /^(?:prime256v1|secp256r1|P-256)$/i.test(d.namedCurve || '');
+    if (p256) rule = cert?.ca ? 'ec-p256-ca' : 'ec-p256-policy';
     const detail = d.modulusLength ? ` ${d.modulusLength}-bit` : d.namedCurve ? ` ${d.namedCurve}` : '';
     const line = lineOf(m.index);
-    out.push({ rule, file: rel, line, context: `${what}: ${key.asymmetricKeyType}${detail} key`, src: `${what} ${key.asymmetricKeyType}` });
+    out.push({ rule, file: rel, line, context: `${what}: ${key.asymmetricKeyType}${detail} key`, src: `${what} ${key.asymmetricKeyType}`, ...(p256 ? {curve:'P-256', certificateRole:cert ? (cert.ca ? 'ca' : 'end-entity') : 'public-key', chromeDeadlineApplicability:cert?.ca ? 'candidate: verify deployed trusted chain' : 'not established by this artifact'} : {}) });
   }
   return out;
 }
@@ -448,6 +464,9 @@ function scan(root, excludeAbs, requestedScope = 'auto') {
         if (rule.exempt?.test(text)) continue;
         if (ruleHits(rule, rule.id === 'legacy-cipher' ? text : noSuites, base)) hit.add(rule.id);
       }
+      // Keep specific P-256 policy matches even on hybrid configuration lines:
+      // a classical fallback is still inventory, not proof it was negotiated.
+      if (hit.has('ec-p256-policy')) hit.delete('ec-curve');
       for (const rule of RULES) {
         if (!hit.has(rule.id) || rule.suppressedBy?.some((r) => hit.has(r))) continue;
         findings.push({ rule: rule.id, file: rel, line: i + 1, scope, context: redact(practices.safe(text.trim(), i)), src: text });
@@ -550,7 +569,7 @@ function reportMd(meta, findings, tasks, waived, stats) {
     const n = (sc) => tasks.filter((t) => t.severity === s && t.scope === sc).length;
     L.push(`| ${s} | ${n('code')} | ${n('test')} |`);
   }
-  L.push('', 'Severity meaning: **critical** committed private keys · **high** Shor-breakable key exchange/encryption — exposed to *harvest-now, decrypt-later* today — TLS that cannot negotiate PQ key exchange, and broken classical ciphers · **medium** classical signatures (must migrate before a cryptographically relevant quantum computer exists), SSL/TLS 1.0/1.1, SHA-1/MD5, pre-standard PQ, runtimes without default hybrid TLS · **low** Grover-weakened symmetric sizes, non-hybrid ML-KEM.', '');
+  L.push('', 'Severity meaning: **critical** committed private keys or explicitly labelled P-256 policy priority (not proof of exploitability) · **high** Shor-breakable key exchange/encryption — exposed to *harvest-now, decrypt-later* today — TLS that cannot negotiate PQ key exchange, and broken classical ciphers · **medium** classical signatures (must migrate before a cryptographically relevant quantum computer exists), SSL/TLS 1.0/1.1, SHA-1/MD5, pre-standard PQ, runtimes without default hybrid TLS · **low** Grover-weakened symmetric sizes, non-hybrid ML-KEM.', '');
   L.push('Scope **test/example** = the path looks like tests, fixtures, examples or docs, or --scope test was explicitly selected. Those tasks are listed after code tasks of the same severity; confirm and waive them by path rather than editing test vectors.', '');
   L.push('## Cryptographic inventory', '', '| Rule | Category | Severity | Occurrences |', '|---|---|---|---|');
   for (const r of RULES) if (byRule[r.id]) L.push(`| ${r.title} (\`${r.id}\`) | ${r.category} | ${r.severity} | ${byRule[r.id]} |`);
@@ -630,7 +649,7 @@ function cmdScan(opts) {
   const meta = { root: opts.root, date: new Date().toISOString(), version: 1, rulesVersion: RULES_VERSION, requestedScope: opts.scope };
   fs.mkdirSync(opts.outAbs, { recursive: true });
   fs.writeFileSync(path.join(opts.outAbs, 'findings.json'),
-    JSON.stringify({ ...meta, filesScanned: stats.scanned, rules: RULES.map(({ id, severity, category, title, fix }) => ({ id, severity, category, title, fix })), findings: findings.map(stripSrc), tasks }, null, 2));
+    JSON.stringify({ ...meta, filesScanned: stats.scanned, rules: RULES.map(({ id, severity, category, title, fix, severityBasis }) => ({ id, severity, category, title, fix, ...(severityBasis ? {severityBasis} : {}) })), findings: findings.map(stripSrc), tasks }, null, 2));
   fs.writeFileSync(path.join(opts.outAbs, 'report.md'), reportMd(meta, findings, tasks, waived, stats));
   fs.writeFileSync(path.join(opts.outAbs, 'tasks.md'), tasksMd(tasks, scriptRelFrom(opts.root)));
   const sev = countBy(tasks, (t) => t.severity);

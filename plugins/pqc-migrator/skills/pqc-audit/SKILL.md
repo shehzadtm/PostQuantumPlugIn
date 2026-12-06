@@ -36,3 +36,7 @@ For a Git URL audit, preserve the original user-supplied URL (including /tree/<b
 Read references/review-and-corrections.md for interpretation, cross-layer tracing, correction acceptance and offline/online reference handling. This is bundled guidance, not automated whole-program authorization analysis. Honor plugin-only requests without browsing.
 
 Rules v5 adds separate symmetric ECB, RSA encryption padding, short RSA modulus, literal key, static CBC IV and static GCM nonce checks. Use --scope test for user-confirmed demonstration inputs; this retains findings and does not waive them. The scanner and its crypto-practices.mjs companion must remain together. Lexical detection is limited to tested API shapes; aliases, multiline statements and control flow require review. Short key assignments are redacted in all overlapping rule contexts.
+
+## P-256 policy in 0.6.0
+
+For elliptic-curve or certificate findings, read references/elliptic-curve-policy.md. Apply the same rules across all supported languages and configuration files. Rules v6 assigns Critical policy priority to P-256 identifiers and parsed P-256 CA certificates, with explicit purpose, scope and evidence qualifications. The Chrome 2027-03-15 announcement applies to CA keys in chains; do not claim every P-256 match triggers that deadline. Other curve families remain separately classified.

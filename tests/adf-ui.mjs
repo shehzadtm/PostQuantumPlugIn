@@ -13,7 +13,7 @@ for(const ext of extensions){
   fs.writeFileSync(file,'<page xmlns="http://xmlns.oracle.com/adf/faces/rich">\n<algorithm>RSA</algorithm>\n</page>\n');
   let r=run('scan',repo);assert.equal(r.status,0,r.stderr);
   const f=JSON.parse(fs.readFileSync(path.join(repo,'pqc-audit/findings.json'),'utf8'));
-  assert.equal(f.rulesVersion,5);assert.equal(f.filesScanned,1);
+  assert.equal(f.rulesVersion,6);assert.equal(f.filesScanned,1);
   assert.deepEqual(f.findings.map(x=>[x.rule,x.file,x.line]),[['rsa','sample.'+ext,2]]);
   assert.equal(run('validate',repo).status,1);
   fs.writeFileSync(file,'<page xmlns="http://xmlns.oracle.com/adf/faces/rich">\n<!-- RSA documentation only -->\n</page>\n');

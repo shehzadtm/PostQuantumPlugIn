@@ -32,26 +32,26 @@ jobs:
         run: |
           mkdir -p test-output/report/reference-render test-output/report/final-render
           libreoffice -env:UserInstallation=file:///tmp/pqc-reference-profile --headless --convert-to pdf --outdir test-output/report/reference-render plugins/pqc-migrator/assets/rca-reference.docx
-          libreoffice -env:UserInstallation=file:///tmp/pqc-final-profile --headless --convert-to pdf --outdir test-output/report/final-render test-output/report/r001/PQC_Audit_Report.docx
+          libreoffice -env:UserInstallation=file:///tmp/pqc-final-profile --headless --convert-to pdf --outdir test-output/report/final-render test-output/report/r001/*.docx
           pdftoppm -r 120 -png test-output/report/reference-render/rca-reference.pdf test-output/report/reference-render/page
-          pdftoppm -r 120 -png test-output/report/final-render/PQC_Audit_Report.pdf test-output/report/final-render/page
-          pdftotext -layout test-output/report/final-render/PQC_Audit_Report.pdf test-output/report/final-render/rendered-text.txt
+          pdftoppm -r 120 -png test-output/report/final-render/*.pdf test-output/report/final-render/page
+          pdftotext -layout test-output/report/final-render/*.pdf test-output/report/final-render/rendered-text.txt
           fc-match 'Oracle Sans' > test-output/report/font-resolution.txt
           fc-match 'Arial' >> test-output/report/font-resolution.txt
       - name: Format and render the complete Webcenter assessment
         run: |
           /usr/bin/python3 plugins/pqc-migrator/scripts/format_report.py docs/audits/WEBCENTER-AUDIT.md --output test-output/report/webcenter/r001 --case-id PQC-WCC-001 --revision r001 --date "5 December 2026 Asia Dubai" --subject "Webcenter" --detail "Readiness Audit" --environment "Public sample static audit"
           mkdir -p test-output/report/webcenter/render
-          libreoffice -env:UserInstallation=file:///tmp/pqc-webcenter-profile --headless --convert-to pdf --outdir test-output/report/webcenter/render test-output/report/webcenter/r001/PQC_Audit_Report.docx
-          pdftoppm -r 110 -png test-output/report/webcenter/render/PQC_Audit_Report.pdf test-output/report/webcenter/render/page
-          pdftotext -layout test-output/report/webcenter/render/PQC_Audit_Report.pdf test-output/report/webcenter/render/rendered-text.txt
+          libreoffice -env:UserInstallation=file:///tmp/pqc-webcenter-profile --headless --convert-to pdf --outdir test-output/report/webcenter/render test-output/report/webcenter/r001/*.docx
+          pdftoppm -r 110 -png test-output/report/webcenter/render/*.pdf test-output/report/webcenter/render/page
+          pdftotext -layout test-output/report/webcenter/render/*.pdf test-output/report/webcenter/render/rendered-text.txt
       - name: Format and render the Apps Cloud UI Kit assessment
         run: |
           /usr/bin/python3 plugins/pqc-migrator/scripts/format_report.py docs/audits/APPS-CLOUD-UI-KIT-AUDIT.md --output test-output/report/ui-kit/r001 --case-id PQC-UI-001 --revision r001 --date "5 December 2026 Asia Dubai" --subject "Apps Cloud UI Kit" --detail "Readiness Audit" --environment "Public ADF demo audit"
           mkdir -p test-output/report/ui-kit/render
-          libreoffice -env:UserInstallation=file:///tmp/pqc-uikit-profile --headless --convert-to pdf --outdir test-output/report/ui-kit/render test-output/report/ui-kit/r001/PQC_Audit_Report.docx
-          pdftoppm -r 110 -png test-output/report/ui-kit/render/PQC_Audit_Report.pdf test-output/report/ui-kit/render/page
-          pdftotext -layout test-output/report/ui-kit/render/PQC_Audit_Report.pdf test-output/report/ui-kit/render/rendered-text.txt
+          libreoffice -env:UserInstallation=file:///tmp/pqc-uikit-profile --headless --convert-to pdf --outdir test-output/report/ui-kit/render test-output/report/ui-kit/r001/*.docx
+          pdftoppm -r 110 -png test-output/report/ui-kit/render/*.pdf test-output/report/ui-kit/render/page
+          pdftotext -layout test-output/report/ui-kit/render/*.pdf test-output/report/ui-kit/render/rendered-text.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

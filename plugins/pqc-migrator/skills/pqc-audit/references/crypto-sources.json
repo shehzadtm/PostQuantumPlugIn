@@ -3,9 +3,47 @@
   "review_date": "2026-12-06",
   "mode": "Bundled curated guidance; online currency verification is separate",
   "sources": [
-    {"id":"OWASP-CRYPTO","version":"living guidance, reviewed 2026-12-06","url":"https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html","section":"Algorithms; Cipher Modes; Random Padding; Key Storage","use":"AEAD preference, RSA OAEP, minimum RSA size, keys outside source"},
-    {"id":"NIST-38A","version":"SP 800-38A (2001)","url":"https://csrc.nist.gov/pubs/sp/800/38/a/final","section":"CBC and IV requirements, Appendix C","use":"CBC IV unpredictability; publication revision planned"},
-    {"id":"NIST-131A","version":"SP 800-131A Rev. 2 (2019)","url":"https://csrc.nist.gov/pubs/sp/800/131/a/r2/final","section":"Algorithm and key-length transition guidance","use":"Classical strength transition; not proof of PQ resistance"},
-    {"id":"NIST-203","version":"FIPS 203 (2024)","url":"https://csrc.nist.gov/pubs/fips/203/final","section":"ML-KEM purpose and parameter sets","use":"KEM establishes a shared secret, not bulk encryption or signatures; errata planning note present"}
+    {
+      "id": "OWASP-CRYPTO",
+      "version": "living guidance, reviewed 2026-12-06",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+      "section": "Algorithms; Cipher Modes; Random Padding; Key Storage",
+      "use": "AEAD preference, RSA OAEP, minimum RSA size, keys outside source"
+    },
+    {
+      "id": "NIST-38A",
+      "version": "SP 800-38A (2001)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/38/a/final",
+      "section": "CBC and IV requirements, Appendix C",
+      "use": "CBC IV unpredictability; publication revision planned"
+    },
+    {
+      "id": "NIST-131A",
+      "version": "SP 800-131A Rev. 2 (2019)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
+      "section": "Algorithm and key-length transition guidance",
+      "use": "Classical strength transition; not proof of PQ resistance"
+    },
+    {
+      "id": "NIST-203",
+      "version": "FIPS 203 (2024)",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final",
+      "section": "ML-KEM purpose and parameter sets",
+      "use": "KEM establishes a shared secret, not bulk encryption or signatures; errata planning note present"
+    },
+    {
+      "id": "CHROME-P256-2026",
+      "version": "Chrome Security Team announcement 2026-12-03; checked 2026-12-06",
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "section": "P-256 CA chain distrust planned for 2027-03-15",
+      "use": "CA-chain scope; server-key and hybrid-key-agreement recommendations are separate"
+    },
+    {
+      "id": "GTS-2026-12",
+      "version": "GTS update 2026-12-03; checked 2026-12-06",
+      "url": "https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults",
+      "section": "Issuing CA defaults and cryptographic updates",
+      "use": "Issuer transition and renewal interoperability; larger classical curves are not PQ"
+    }
   ]
 }

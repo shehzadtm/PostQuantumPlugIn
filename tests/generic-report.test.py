@@ -22,10 +22,10 @@ class GenericReport(unittest.TestCase):
             self.assertIn('demo.rs line 2',md);self.assertIn('Not provided (local-only source)',md)
             self.assertIn('Complete proposed scanner tasks',md)
             source=p/'full.md';source.write_text(md,encoding='utf8')
-            formatter.generate(source,p/'word',ROOT/'plugins/pqc-migrator/assets/rca-reference.docx','GENERIC','r001','2026-12-06')
+            result=formatter.generate(source,p/'word',ROOT/'plugins/pqc-migrator/assets/rca-reference.docx','GENERIC','r001','2026-12-06')
             manifest=json.loads((p/'word/CONTENT_INTEGRITY.json').read_text())
-            self.assertEqual((p/'word/PQC_Audit_Report.md').read_bytes(),source.read_bytes())
-            with ZipFile(p/'word/PQC_Audit_Report.docx') as z:
+            self.assertEqual(Path(result['markdown']).read_bytes(),source.read_bytes())
+            with ZipFile(result['docx']) as z:
                 txt=''.join(etree.fromstring(z.read('word/document.xml')).itertext())
                 self.assertNotIn('ADF Security Review',txt);self.assertIn('Cryptography & Security Review',txt)
     def test_installed_guidance_and_provenance_present(self):
@@ -33,6 +33,6 @@ class GenericReport(unittest.TestCase):
         for skill in ['pqc-audit','pqc-fix','pqc-report','pqc-adf-security']:
             self.assertIn('review-and-corrections.md',(plugin/'skills'/skill/'SKILL.md').read_text())
         refs=json.loads((plugin/'skills/pqc-audit/references/crypto-sources.json').read_text())
-        self.assertEqual(len(refs['sources']),4)
+        self.assertTrue({'CHROME-P256-2026','GTS-2026-12'}.issubset({r['id'] for r in refs['sources']}))
         self.assertTrue((ROOT/'docs/INCORPORATION-REGISTER.md').exists())
 if __name__=='__main__':unittest.main()

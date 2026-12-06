@@ -79,3 +79,7 @@ New detection remains lexical and limited to tested API patterns. ADF metadata s
 The scanner supports the existing multilingual extension inventory. Runtime fixtures cover Java, Python, JavaScript, C, C++, C# and now Rust; this does not imply complete semantic analysis or automatic fixes for each language. Read docs/INCORPORATION-REGISTER.md and docs/RELEASE-050-STAGES.md for the exact incorporation and verification record. Suggestions, corrections, additional fixtures and new framework evidence are welcome.
 
 For an existing local marketplace pointing to this folder, use `codex plugin add pqc-migrator@pqc-local`, restart Codex and verify 0.5.0. New users extract the complete distribution, run `codex plugin marketplace add "<extracted-folder>"` then `codex plugin add pqc-migrator@pqc-local`. Preserve the extracted source folder. Technical ID remains pqc-migrator; no ChatGPT public-gallery listing is claimed.
+
+## Version 0.6.0
+
+Adds Critical P-256 policy detection across supported languages, parsed CA versus leaf certificate classification, verified Chrome/GTS guidance, and target-specific Word/Markdown filenames with timestamps and unique suffixes. See docs/RELEASE-060.md for policy boundaries, tests, installation and migration notes.
