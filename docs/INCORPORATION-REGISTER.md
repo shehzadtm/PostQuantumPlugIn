@@ -20,3 +20,7 @@ Repo-level historical audits live in docs/audits; installed skills include reusa
 ## Version 0.6.0 additions
 
 Chrome and GTS announcements checked 6 December 2026 are recorded in crypto-sources.json and elliptic-curve-policy.md. Rules v6 and elliptic-policy.test.mjs implement cross-language P-256 policy priority and parsed CA-role distinctions. Generic report naming is implemented in format_report.py and tested by report-naming.test.py; the CSS template and full content remain unchanged. No new model training is implied.
+
+## Version 0.6.1 additions
+
+Java ECC fixtures and the reproducible matrix document named-curve and EdEC coverage, negative controls, and dynamic/wrapper limitations. The installed tested-repositories.md/json register distinguishes saved static regressions, selected reviews, documentation and upstream provenance. Team collaboration guidance and public issue templates invite improvements without claiming runtime validation of the example ADF applications.

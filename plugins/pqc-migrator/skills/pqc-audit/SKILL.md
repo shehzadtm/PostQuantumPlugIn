@@ -40,3 +40,7 @@ Rules v5 adds separate symmetric ECB, RSA encryption padding, short RSA modulus,
 ## P-256 policy in 0.6.0
 
 For elliptic-curve or certificate findings, read references/elliptic-curve-policy.md. Apply the same rules across all supported languages and configuration files. Rules v6 assigns Critical policy priority to P-256 identifiers and parsed P-256 CA certificates, with explicit purpose, scope and evidence qualifications. The Chrome 2027-03-15 announcement applies to CA keys in chains; do not claim every P-256 match triggers that deadline. Other curve families remain separately classified.
+
+## Repository and Java verification register
+
+Read references/tested-repositories.md when explaining validation history or choosing a sample audit. Distinguish static scans, selected source reviews and synthetic runtime tests. Rules v7 adds Java matrix curve/EdEC patterns; unsupported dynamic wrappers remain explicit limits. Do not claim all libraries or every ECC variant is detected.

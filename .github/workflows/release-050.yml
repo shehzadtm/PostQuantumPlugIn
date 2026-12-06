@@ -18,6 +18,7 @@ jobs:
           node --test plugins/pqc-migrator/test/*.test.mjs > test-output/rules5.txt
           /usr/bin/python3 tests/generic-report.test.py
           /usr/bin/python3 tests/report-naming.test.py
+          /usr/bin/python3 tests/java-ecc/run_matrix.py --plugin plugins/pqc-migrator --output test-output/java-ecc --runtime
           cargo test --manifest-path language-samples/rust/control/Cargo.toml > test-output/rust-runtime.txt 2>&1
       - name: Generate and render the generic CSS report using public synthetic fixtures
         run: |

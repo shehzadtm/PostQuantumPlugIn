@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { practiceRules, inspectPractices } from './crypto-practices.mjs';
 
 // Bump when detection changes, so validate can tell "newly detectable" from "regression".
-const RULES_VERSION = 6;
+const RULES_VERSION = 7;
 
 // ---------------------------------------------------------------------------
 // Rules. Severity reflects quantum exposure:
@@ -142,8 +142,8 @@ const RULES = [
   },
   {
     id: 'ec-curve', hybridFallbackOk: true, severity: 'high', category: 'asymmetric', suppressedBy: ['ecdsa', 'ecdh', 'eddsa'],
-    title: 'NIST / secp / Brainpool elliptic curve (P-256/384/521, secp256k1)',
-    re: /(?<![A-Za-z0-9])(?:[Ss][Ee][Cc][Pp](?:192|224|256|384|521)[RrKk]1|prime(?:192|256)v1|brainpoolP\d{3}[rt]1|nistP(?:256|384|521))(?![-_]?(?:ml-?kem|kyber|MLKEM))|\b[Pp]-?(?:256|384|521)\b(?![-_]?ml-?kem)|\bCurveP(?:256|384|521)\b|\bECC_NIST_P\d+|\bEC_SIGN_P\d+|(?:kty|[Kk]ey_?[Tt]ype|getInstance|KeyFactory|[Aa]lgorithm)["']?\s*[:=(,]\s*["']EC(?:-HSM)?["']|\bEVP_PKEY_EC\b|KEY_ALGORITHM_EC\b|KEYTYPE_EC\b|kSecAttrKeyTypeEC|PKey::EC\b|\bEC_KEY\b|\bEC(?:Public|Private)Key\b|\bECKeyPairGenerator\b|\bECGenParameterSpec\b|MarshalECPrivateKey|\bECC\b|generateKeyPair(?:Sync)?\(\s*['"]ec['"]|\bec\.(?:generate_private_key|derive_private_key)/,
+    title: 'Named elliptic curves (NIST, SEC, X9.62, Brainpool, SM2, FRP) and generic EC APIs',
+    re: /(?<![A-Za-z0-9])(?:secp160r1|prime192v2|prime239v1|sect(?:163k1|233r1|283k1|409r1|571r1)|c2tnb191v1|sm2p256v1|FRP256v1|[Ss][Ee][Cc][Pp](?:192|224|256|384|521)[RrKk]1|prime(?:192|256)v1|brainpoolP\d{3}[rt]1|nistP(?:256|384|521))(?![-_]?(?:ml-?kem|kyber|MLKEM))|\b[Pp]-?(?:256|384|521)\b(?![-_]?ml-?kem)|\bCurveP(?:256|384|521)\b|\bECC_NIST_P\d+|\bEC_SIGN_P\d+|(?:kty|[Kk]ey_?[Tt]ype|getInstance|KeyFactory|[Aa]lgorithm)["']?\s*[:=(,]\s*["']EC(?:-HSM)?["']|\bEVP_PKEY_EC\b|KEY_ALGORITHM_EC\b|KEYTYPE_EC\b|kSecAttrKeyTypeEC|PKey::EC\b|\bEC_KEY\b|\bEC(?:Public|Private)Key\b|\bECKeyPairGenerator\b|\bECGenParameterSpec\b|MarshalECPrivateKey|\bECC\b|generateKeyPair(?:Sync)?\(\s*['"]ec['"]|\bec\.(?:generate_private_key|derive_private_key)/,
     fix: `Elliptic curves are broken by Shor's algorithm. Key agreement: ${KEM_FIX} Signatures: ${SIG_FIX}`,
   },
   {
@@ -155,7 +155,7 @@ const RULES = [
   {
     id: 'eddsa', severity: 'medium', category: 'signature', suppressedBy: ['jwt-classical'],
     title: 'EdDSA (Ed25519 / Ed448) signatures',
-    re: /(?<![A-Za-z0-9]|id_)[Ee]d(?:25519|448)|ED25519|ED448|\bEdDSA\b|Curve25519\.Signing|\bnacl\.sign(?:ing)?\b|crypto_sign(?:_\w+)?\s*\(|RbNaCl::SigningKey/,
+    re: /(?<![A-Za-z0-9]|id_)[Ee]d(?:25519|448)|ED25519|ED448|\bEdDSA\b|\bEdEC\b|Curve25519\.Signing|\bnacl\.sign(?:ing)?\b|crypto_sign(?:_\w+)?\s*\(|RbNaCl::SigningKey/,
     fix: SIG_FIX,
   },
   {

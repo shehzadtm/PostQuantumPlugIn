@@ -1,0 +1,160 @@
+{
+  "version": "0.6.1",
+  "updated": "2026-12-06 Asia/Dubai",
+  "meaning": "Repository use is not certification, exhaustive coverage or proof of runtime security. Historical scans are not silently upgraded to current rules.",
+  "repositories": [
+    {
+      "name": "SummitADF1221",
+      "url": "https://github.com/gitgirish2/SummitADF1221",
+      "activity": "Static scanner regression in 0.5.0 plus prior selected source review",
+      "runtime": "Not deployed or runtime-tested by this review",
+      "evidence": "Saved 0.5.0 scanner output: 1137 files; 0 matches. Revision is the recorded checkout at register creation, not independently reconstructed scan-time provenance.",
+      "recorded_checkout_revision": "ea869591302ec08f6bb346dc724ab007aef11905"
+    },
+    {
+      "name": "FusionOrderDemo_R1PS6",
+      "url": "https://github.com/vjaeng/FusionOrderDemo_R1PS6",
+      "activity": "Static scanner regression in 0.5.0 plus prior selected source review",
+      "runtime": "Not deployed or runtime-tested by this review",
+      "evidence": "Saved 0.5.0 scanner output: 1577 files; 2 matches. Revision is the recorded checkout at register creation, not independently reconstructed scan-time provenance.",
+      "recorded_checkout_revision": "1d71a85ab085213ea557723322b8cdb852987826"
+    },
+    {
+      "name": "SalesAssist",
+      "url": "https://github.com/HyzamAli/Sales-Force-Automation---Oracle-ADF",
+      "activity": "Static scanner regression in 0.5.0 plus prior selected source review",
+      "runtime": "Not deployed or runtime-tested by this review",
+      "evidence": "Saved 0.5.0 scanner output: 222 files; 0 matches. Revision is the recorded checkout at register creation, not independently reconstructed scan-time provenance.",
+      "recorded_checkout_revision": "0b7e31788dd2964a9ceeb5100665cc8fe21b67aa"
+    },
+    {
+      "name": "BookStoreApplication",
+      "url": "https://github.com/Infinitetrance/BookStoreApplication",
+      "activity": "Static scanner regression in 0.5.0 plus prior selected source review",
+      "runtime": "Not deployed or runtime-tested by this review",
+      "evidence": "Saved 0.5.0 scanner output: 153 files; 0 matches. Revision is the recorded checkout at register creation, not independently reconstructed scan-time provenance.",
+      "recorded_checkout_revision": "2b7b8348c067e5ddb19ff55c515603c59d6fc9cb"
+    },
+    {
+      "name": "AdfAuctionWebApp",
+      "url": "https://github.com/Nisarg7112/AdfAuctionWebApp",
+      "activity": "Static scanner regression in 0.5.0 plus prior selected source review",
+      "runtime": "Not deployed or runtime-tested by this review",
+      "evidence": "Saved 0.5.0 scanner output: 187 files; 0 matches. Revision is the recorded checkout at register creation, not independently reconstructed scan-time provenance.",
+      "recorded_checkout_revision": "98882590eb230819f9ef748171488727834cf580"
+    },
+    {
+      "name": "HR-Portal",
+      "url": "https://github.com/rajeshduggal/HR-Portal",
+      "activity": "Static scanner regression in 0.5.0 plus prior selected source review",
+      "runtime": "Not deployed or runtime-tested by this review",
+      "evidence": "Saved 0.5.0 scanner output: 78 files; 0 matches. Revision is the recorded checkout at register creation, not independently reconstructed scan-time provenance.",
+      "recorded_checkout_revision": "9b4b295aa6800b2df8a8bd0ddd2cd4fb7bdd994e"
+    },
+    {
+      "name": "adf-samples-security",
+      "url": "https://github.com/oracle/adf-samples",
+      "activity": "Static scanner regression in 0.5.0 plus prior selected source review",
+      "runtime": "Not deployed or runtime-tested by this review",
+      "evidence": "Saved 0.5.0 scanner output: 226 files; 0 matches. Revision is the recorded checkout at register creation, not independently reconstructed scan-time provenance.",
+      "recorded_checkout_revision": "acb2fe10ad971a1fa602818c8def1bb73406476c"
+    },
+    {
+      "name": "adf-leilaoweb",
+      "url": "https://github.com/rponte/adf-leilaoweb",
+      "activity": "Static scanner regression in 0.5.0 plus prior selected source review",
+      "runtime": "Not deployed or runtime-tested by this review",
+      "evidence": "Saved 0.5.0 scanner output: 65 files; 0 matches. Revision is the recorded checkout at register creation, not independently reconstructed scan-time provenance.",
+      "recorded_checkout_revision": "ced189dd94bb14058763d347658677d905807be5"
+    },
+    {
+      "name": "adf-spring-security",
+      "url": "https://github.com/florinmarcus/adf-spring-security",
+      "activity": "Static scanner regression in 0.5.0 plus prior selected source review",
+      "runtime": "Not deployed or runtime-tested by this review",
+      "evidence": "Saved 0.5.0 scanner output: 31 files; 0 matches. Revision is the recorded checkout at register creation, not independently reconstructed scan-time provenance.",
+      "recorded_checkout_revision": "7718fd8f0362f36a240a69167e30b6cd14378bd3"
+    },
+    {
+      "name": "jdev11g-security",
+      "url": "https://github.com/biemond/jdev11g_examples",
+      "activity": "Static scanner regression in 0.5.0 plus prior selected source review",
+      "runtime": "Not deployed or runtime-tested by this review",
+      "evidence": "Saved 0.5.0 scanner output: 21 files; 0 matches. Revision is the recorded checkout at register creation, not independently reconstructed scan-time provenance.",
+      "recorded_checkout_revision": "2aecd51c9595b47ea24cb74712146dd83fcc75ce"
+    },
+    {
+      "name": "apps-cloud-ui-kit",
+      "url": "https://github.com/oracle/apps-cloud-ui-kit",
+      "activity": "Static scanner regression in 0.5.0 plus prior selected source review",
+      "runtime": "Not deployed or runtime-tested by this review",
+      "evidence": "Saved 0.5.0 scanner output: 179 files; 0 matches. Revision is the recorded checkout at register creation, not independently reconstructed scan-time provenance.",
+      "recorded_checkout_revision": "1df776531d0e75a87371358db8e6ffa9c63aa77d"
+    },
+    {
+      "name": "Webcenter",
+      "url": "https://github.com/srinathkm/Webcenter",
+      "activity": "Static scanner regression in 0.5.0 plus prior selected source review",
+      "runtime": "Not deployed or runtime-tested by this review",
+      "evidence": "Saved 0.5.0 scanner output: 9 files; 21 matches. Revision is the recorded checkout at register creation, not independently reconstructed scan-time provenance.",
+      "recorded_checkout_revision": "c3dd18ca67abe1433a1ec318ce5b3fb0aa3ca4e5"
+    },
+    {
+      "name": "adf-examples",
+      "url": "https://github.com/DanielMerchan/adf-examples",
+      "activity": "prior review retained, not fully re-audited in this intake",
+      "runtime": "Not deployed or runtime-tested by this review",
+      "evidence": "Prior curated source register; see scope and limitations there"
+    },
+    {
+      "name": "BlogAdfRestMethod",
+      "url": "https://github.com/tompeez/BlogAdfRestMethod",
+      "activity": "prior review retained, not fully re-audited in this intake",
+      "runtime": "Not deployed or runtime-tested by this review",
+      "evidence": "Prior curated source register; see scope and limitations there"
+    },
+    {
+      "name": "BlogDigitalClock",
+      "url": "https://github.com/tompeez/BlogDigitalClock",
+      "activity": "prior review retained, not fully re-audited in this intake",
+      "runtime": "Not deployed or runtime-tested by this review",
+      "evidence": "Prior curated source register; see scope and limitations there"
+    },
+    {
+      "name": "weblogic-examples",
+      "url": "https://github.com/oracle-samples/weblogic-examples",
+      "activity": "prior review retained, not fully re-audited in this intake",
+      "runtime": "Not deployed or runtime-tested by this review",
+      "evidence": "Prior curated source register; see scope and limitations there"
+    },
+    {
+      "name": "crypto4ora",
+      "url": "https://github.com/atul19971/crypto4ora",
+      "activity": "selected source reviewed; no database installation or execution",
+      "runtime": "Not deployed or runtime-tested by this review",
+      "evidence": "Prior curated source register; see scope and limitations there"
+    },
+    {
+      "name": "weblogic-deploy-tooling",
+      "url": "https://github.com/oracle/weblogic-deploy-tooling",
+      "activity": "selected docs reviewed; no domain operation executed",
+      "runtime": "Not deployed or runtime-tested by this review",
+      "evidence": "Prior curated source register; see scope and limitations there"
+    },
+    {
+      "name": "Original PQC Migrator foundation",
+      "url": "https://github.com/areai51/PQC-Migrator",
+      "activity": "original implementation retained",
+      "runtime": "Not deployed or runtime-tested by this review",
+      "evidence": "Prior curated source register; see scope and limitations there"
+    },
+    {
+      "name": "WebGoat",
+      "url": "https://github.com/webgoat/webgoat",
+      "activity": "0.5.0 static plugin scan and selected security source review",
+      "recorded_checkout_revision": "552b81b6ca2ef4473493dd82f4be6d48885b0a32",
+      "runtime": "Not built, deployed or runtime-tested",
+      "evidence": "905 files; 149 matches; 39 raw tasks; local 49-page CSS report. Intentionally vulnerable teaching application."
+    }
+  ]
+}

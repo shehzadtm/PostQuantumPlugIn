@@ -83,3 +83,7 @@ For an existing local marketplace pointing to this folder, use `codex plugin add
 ## Version 0.6.0
 
 Adds Critical P-256 policy detection across supported languages, parsed CA versus leaf certificate classification, verified Chrome/GTS guidance, and target-specific Word/Markdown filenames with timestamps and unique suffixes. See docs/RELEASE-060.md for policy boundaries, tests, installation and migration notes.
+
+## Version 0.6.1 — collaboration and Java ECC coverage
+
+See the [team invitation](docs/TEAM-COLLABORATION.md), [release notes](docs/RELEASE-061.md), and [bundled repository register](plugins/pqc-migrator/skills/pqc-audit/references/tested-repositories.md). The Java matrix adds 63 asserted cases and three documented limitations; sample JCA runtime checks are separate from third-party lexical probes. Please contribute reproducible issues, missing checks and feature suggestions.

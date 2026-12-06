@@ -1,0 +1,1298 @@
+{
+  "plugin_version": "0.6.0",
+  "rules_version": 6,
+  "scanner_sha256": "bf19021feaa51ac02e5966be709442aa5afb83a44dba7dc831af9704ec845631",
+  "source_files": 3,
+  "observations": 64,
+  "scanner_tasks": 13,
+  "cases": 66,
+  "passed": 51,
+  "failed": 12,
+  "limitations": 3,
+  "runtime_executed": true,
+  "results": [
+    {
+      "id": "ECC-001",
+      "group": "JCA aliases",
+      "label": "secp256r1",
+      "source": "new ECGenParameterSpec(\"secp256r1\");",
+      "expected": [
+        "ec-p256-policy"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 4,
+      "actual": [
+        "ec-p256-policy"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-002",
+      "group": "JCA aliases",
+      "label": "SECP256R1",
+      "source": "new ECGenParameterSpec(\"SECP256R1\");",
+      "expected": [
+        "ec-p256-policy"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 6,
+      "actual": [
+        "ec-p256-policy"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-003",
+      "group": "JCA aliases",
+      "label": "prime256v1",
+      "source": "new ECGenParameterSpec(\"prime256v1\");",
+      "expected": [
+        "ec-p256-policy"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 8,
+      "actual": [
+        "ec-p256-policy"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-004",
+      "group": "JCA aliases",
+      "label": "P-256",
+      "source": "new ECGenParameterSpec(\"P-256\");",
+      "expected": [
+        "ec-p256-policy"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 10,
+      "actual": [
+        "ec-p256-policy"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-005",
+      "group": "JCA aliases",
+      "label": "P256",
+      "source": "new ECGenParameterSpec(\"P256\");",
+      "expected": [
+        "ec-p256-policy"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 12,
+      "actual": [
+        "ec-p256-policy"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-006",
+      "group": "JCA aliases",
+      "label": "nistP256",
+      "source": "new ECGenParameterSpec(\"nistP256\");",
+      "expected": [
+        "ec-p256-policy"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 14,
+      "actual": [
+        "ec-p256-policy"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-007",
+      "group": "JCA aliases",
+      "label": "NIST_P256",
+      "source": "new ECGenParameterSpec(\"NIST_P256\");",
+      "expected": [
+        "ec-p256-policy"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 16,
+      "actual": [
+        "ec-p256-policy"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-008",
+      "group": "JCA aliases",
+      "label": "1.2.840.10045.3.1.7",
+      "source": "new ECGenParameterSpec(\"1.2.840.10045.3.1.7\");",
+      "expected": [
+        "ec-p256-policy"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 18,
+      "actual": [
+        "ec-p256-policy"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-009",
+      "group": "Curve names",
+      "label": "secp192r1",
+      "source": "ECNamedCurveTable.getParameterSpec(\"secp192r1\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [
+        "ec-p256-policy",
+        "ec-p256-ca"
+      ],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 20,
+      "actual": [
+        "ec-curve"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-010",
+      "group": "Curve names",
+      "label": "secp224r1",
+      "source": "ECNamedCurveTable.getParameterSpec(\"secp224r1\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [
+        "ec-p256-policy",
+        "ec-p256-ca"
+      ],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 22,
+      "actual": [
+        "ec-curve"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-011",
+      "group": "Curve names",
+      "label": "secp224k1",
+      "source": "ECNamedCurveTable.getParameterSpec(\"secp224k1\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [
+        "ec-p256-policy",
+        "ec-p256-ca"
+      ],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 24,
+      "actual": [
+        "ec-curve"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-012",
+      "group": "Curve names",
+      "label": "secp256k1",
+      "source": "ECNamedCurveTable.getParameterSpec(\"secp256k1\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [
+        "ec-p256-policy",
+        "ec-p256-ca"
+      ],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 26,
+      "actual": [
+        "ec-curve"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-013",
+      "group": "Curve names",
+      "label": "secp384r1",
+      "source": "ECNamedCurveTable.getParameterSpec(\"secp384r1\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [
+        "ec-p256-policy",
+        "ec-p256-ca"
+      ],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 28,
+      "actual": [
+        "ec-curve"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-014",
+      "group": "Curve names",
+      "label": "secp521r1",
+      "source": "ECNamedCurveTable.getParameterSpec(\"secp521r1\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [
+        "ec-p256-policy",
+        "ec-p256-ca"
+      ],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 30,
+      "actual": [
+        "ec-curve"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-015",
+      "group": "Curve names",
+      "label": "P-384",
+      "source": "ECNamedCurveTable.getParameterSpec(\"P-384\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [
+        "ec-p256-policy",
+        "ec-p256-ca"
+      ],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 32,
+      "actual": [
+        "ec-curve"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-016",
+      "group": "Curve names",
+      "label": "P-521",
+      "source": "ECNamedCurveTable.getParameterSpec(\"P-521\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [
+        "ec-p256-policy",
+        "ec-p256-ca"
+      ],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 34,
+      "actual": [
+        "ec-curve"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-017",
+      "group": "Curve names",
+      "label": "brainpoolP256r1",
+      "source": "ECNamedCurveTable.getParameterSpec(\"brainpoolP256r1\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [
+        "ec-p256-policy",
+        "ec-p256-ca"
+      ],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 36,
+      "actual": [
+        "ec-curve"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-018",
+      "group": "Curve names",
+      "label": "brainpoolP384r1",
+      "source": "ECNamedCurveTable.getParameterSpec(\"brainpoolP384r1\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [
+        "ec-p256-policy",
+        "ec-p256-ca"
+      ],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 38,
+      "actual": [
+        "ec-curve"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-019",
+      "group": "Curve names",
+      "label": "brainpoolP512t1",
+      "source": "ECNamedCurveTable.getParameterSpec(\"brainpoolP512t1\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [
+        "ec-p256-policy",
+        "ec-p256-ca"
+      ],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 40,
+      "actual": [
+        "ec-curve"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-020",
+      "group": "API shapes",
+      "label": "JCA generic EC",
+      "source": "KeyPairGenerator.getInstance(\"EC\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 42,
+      "actual": [
+        "ec-curve"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-021",
+      "group": "API shapes",
+      "label": "JCA ECDSA",
+      "source": "Signature.getInstance(\"SHA256withECDSA\");",
+      "expected": [
+        "ecdsa"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 44,
+      "actual": [
+        "ecdsa"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-022",
+      "group": "API shapes",
+      "label": "JCA ECDH",
+      "source": "KeyAgreement.getInstance(\"ECDH\");",
+      "expected": [
+        "ecdh"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 46,
+      "actual": [
+        "ecdh"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-023",
+      "group": "API shapes",
+      "label": "BC named curve",
+      "source": "org.bouncycastle.jce.ECNamedCurveTable.getParameterSpec(\"prime256v1\");",
+      "expected": [
+        "ec-p256-policy"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 48,
+      "actual": [
+        "ec-p256-policy"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-024",
+      "group": "API shapes",
+      "label": "BC custom curve",
+      "source": "org.bouncycastle.crypto.ec.CustomNamedCurves.getByName(\"secp256r1\");",
+      "expected": [
+        "ec-p256-policy"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 50,
+      "actual": [
+        "ec-p256-policy"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-025",
+      "group": "API shapes",
+      "label": "BC SEC identifier",
+      "source": "org.bouncycastle.asn1.sec.SECObjectIdentifiers.secp256r1;",
+      "expected": [
+        "ec-p256-policy"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 52,
+      "actual": [
+        "ec-p256-policy"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-026",
+      "group": "API shapes",
+      "label": "BC X9 identifier",
+      "source": "org.bouncycastle.asn1.x9.X9ObjectIdentifiers.prime256v1;",
+      "expected": [
+        "ec-p256-policy"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 54,
+      "actual": [
+        "ec-p256-policy"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-027",
+      "group": "API shapes",
+      "label": "Nimbus P256 JWK",
+      "source": "new com.nimbusds.jose.jwk.gen.ECKeyGenerator(com.nimbusds.jose.jwk.Curve.P_256);",
+      "expected": [
+        "ec-p256-policy"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 56,
+      "actual": [
+        "ec-p256-policy"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-028",
+      "group": "API shapes",
+      "label": "Nimbus ES256",
+      "source": "com.nimbusds.jose.JWSAlgorithm.ES256;",
+      "expected": [
+        "ec-p256-policy",
+        "jwt-classical"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 58,
+      "actual": [
+        "ec-p256-policy",
+        "jwt-classical"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-029",
+      "group": "API shapes",
+      "label": "JJWT ES256",
+      "source": "io.jsonwebtoken.Jwts.SIG.ES256;",
+      "expected": [
+        "ec-p256-policy",
+        "jwt-classical"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 60,
+      "actual": [
+        "ec-p256-policy",
+        "jwt-classical"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-030",
+      "group": "API shapes",
+      "label": "JOSE algorithm literal",
+      "source": "String algorithm = \"ES256\";",
+      "expected": [
+        "ec-p256-policy",
+        "jwt-classical"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 62,
+      "actual": [
+        "ec-p256-policy",
+        "jwt-classical"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-031",
+      "group": "API shapes",
+      "label": "Auth0 helper",
+      "source": "com.auth0.jwt.algorithms.Algorithm.ECDSA256(publicKey, privateKey);",
+      "expected": [
+        "ecdsa"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 64,
+      "actual": [
+        "ecdsa"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-032",
+      "group": "API shapes",
+      "label": "Tink provider constant",
+      "source": "EllipticCurveType.NIST_P256;",
+      "expected": [
+        "ec-p256-policy"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 66,
+      "actual": [
+        "ec-p256-policy"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-033",
+      "group": "API shapes",
+      "label": "JCA provider selection",
+      "source": "KeyPairGenerator.getInstance(\"EC\", \"SunEC\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 68,
+      "actual": [
+        "ec-curve"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-034",
+      "group": "API shapes",
+      "label": "BC provider selection",
+      "source": "KeyPairGenerator.getInstance(\"EC\", \"BC\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 70,
+      "actual": [
+        "ec-curve"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-035",
+      "group": "API shapes",
+      "label": "Conscrypt provider selection",
+      "source": "KeyPairGenerator.getInstance(\"EC\", \"Conscrypt\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 72,
+      "actual": [
+        "ec-curve"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-036",
+      "group": "API shapes",
+      "label": "PKCS11 EC with curve OID",
+      "source": "new ECGenParameterSpec(\"1.2.840.10045.3.1.7\");",
+      "expected": [
+        "ec-p256-policy"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 74,
+      "actual": [
+        "ec-p256-policy"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-037",
+      "group": "API shapes",
+      "label": "Android curve selection",
+      "source": "builder.setAlgorithmParameterSpec(new ECGenParameterSpec(\"secp256r1\"));",
+      "expected": [
+        "ec-p256-policy"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 76,
+      "actual": [
+        "ec-p256-policy"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-038",
+      "group": "API shapes",
+      "label": "JCA Ed25519",
+      "source": "Signature.getInstance(\"Ed25519\");",
+      "expected": [
+        "eddsa"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 78,
+      "actual": [
+        "eddsa"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-039",
+      "group": "API shapes",
+      "label": "JCA Ed448",
+      "source": "Signature.getInstance(\"Ed448\");",
+      "expected": [
+        "eddsa"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 80,
+      "actual": [
+        "eddsa"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-040",
+      "group": "API shapes",
+      "label": "JCA X25519",
+      "source": "KeyAgreement.getInstance(\"X25519\");",
+      "expected": [
+        "x25519"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 82,
+      "actual": [
+        "x25519"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-041",
+      "group": "API shapes",
+      "label": "JCA X448",
+      "source": "KeyAgreement.getInstance(\"X448\");",
+      "expected": [
+        "x25519"
+      ],
+      "forbidden": [],
+      "kind": "positive",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 84,
+      "actual": [
+        "x25519"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-042",
+      "group": "Extended families",
+      "label": "secp160r1",
+      "source": "CustomNamedCurves.getByName(\"secp160r1\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [],
+      "kind": "coverage-probe",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 86,
+      "actual": [],
+      "missing": [
+        "ec-curve"
+      ],
+      "forbidden_matches": [],
+      "result": "FAIL"
+    },
+    {
+      "id": "ECC-043",
+      "group": "Extended families",
+      "label": "prime192v2",
+      "source": "CustomNamedCurves.getByName(\"prime192v2\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [],
+      "kind": "coverage-probe",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 88,
+      "actual": [],
+      "missing": [
+        "ec-curve"
+      ],
+      "forbidden_matches": [],
+      "result": "FAIL"
+    },
+    {
+      "id": "ECC-044",
+      "group": "Extended families",
+      "label": "prime239v1",
+      "source": "CustomNamedCurves.getByName(\"prime239v1\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [],
+      "kind": "coverage-probe",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 90,
+      "actual": [],
+      "missing": [
+        "ec-curve"
+      ],
+      "forbidden_matches": [],
+      "result": "FAIL"
+    },
+    {
+      "id": "ECC-045",
+      "group": "Extended families",
+      "label": "sect163k1",
+      "source": "CustomNamedCurves.getByName(\"sect163k1\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [],
+      "kind": "coverage-probe",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 92,
+      "actual": [],
+      "missing": [
+        "ec-curve"
+      ],
+      "forbidden_matches": [],
+      "result": "FAIL"
+    },
+    {
+      "id": "ECC-046",
+      "group": "Extended families",
+      "label": "sect233r1",
+      "source": "CustomNamedCurves.getByName(\"sect233r1\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [],
+      "kind": "coverage-probe",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 94,
+      "actual": [],
+      "missing": [
+        "ec-curve"
+      ],
+      "forbidden_matches": [],
+      "result": "FAIL"
+    },
+    {
+      "id": "ECC-047",
+      "group": "Extended families",
+      "label": "sect283k1",
+      "source": "CustomNamedCurves.getByName(\"sect283k1\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [],
+      "kind": "coverage-probe",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 96,
+      "actual": [],
+      "missing": [
+        "ec-curve"
+      ],
+      "forbidden_matches": [],
+      "result": "FAIL"
+    },
+    {
+      "id": "ECC-048",
+      "group": "Extended families",
+      "label": "sect409r1",
+      "source": "CustomNamedCurves.getByName(\"sect409r1\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [],
+      "kind": "coverage-probe",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 98,
+      "actual": [],
+      "missing": [
+        "ec-curve"
+      ],
+      "forbidden_matches": [],
+      "result": "FAIL"
+    },
+    {
+      "id": "ECC-049",
+      "group": "Extended families",
+      "label": "sect571r1",
+      "source": "CustomNamedCurves.getByName(\"sect571r1\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [],
+      "kind": "coverage-probe",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 100,
+      "actual": [],
+      "missing": [
+        "ec-curve"
+      ],
+      "forbidden_matches": [],
+      "result": "FAIL"
+    },
+    {
+      "id": "ECC-050",
+      "group": "Extended families",
+      "label": "c2tnb191v1",
+      "source": "CustomNamedCurves.getByName(\"c2tnb191v1\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [],
+      "kind": "coverage-probe",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 102,
+      "actual": [],
+      "missing": [
+        "ec-curve"
+      ],
+      "forbidden_matches": [],
+      "result": "FAIL"
+    },
+    {
+      "id": "ECC-051",
+      "group": "Extended families",
+      "label": "sm2p256v1",
+      "source": "CustomNamedCurves.getByName(\"sm2p256v1\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [],
+      "kind": "coverage-probe",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 104,
+      "actual": [],
+      "missing": [
+        "ec-curve"
+      ],
+      "forbidden_matches": [],
+      "result": "FAIL"
+    },
+    {
+      "id": "ECC-052",
+      "group": "Extended families",
+      "label": "FRP256v1",
+      "source": "CustomNamedCurves.getByName(\"FRP256v1\");",
+      "expected": [
+        "ec-curve"
+      ],
+      "forbidden": [],
+      "kind": "coverage-probe",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 106,
+      "actual": [],
+      "missing": [
+        "ec-curve"
+      ],
+      "forbidden_matches": [],
+      "result": "FAIL"
+    },
+    {
+      "id": "ECC-053",
+      "group": "Provider helper shapes",
+      "label": "BC signer class",
+      "source": "new org.bouncycastle.crypto.signers.ECDSASigner();",
+      "expected": [
+        "ecdsa"
+      ],
+      "forbidden": [],
+      "kind": "coverage-probe",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 108,
+      "actual": [
+        "ecdsa"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-054",
+      "group": "Provider helper shapes",
+      "label": "BC agreement class",
+      "source": "new org.bouncycastle.crypto.agreement.ECDHBasicAgreement();",
+      "expected": [
+        "ecdh"
+      ],
+      "forbidden": [],
+      "kind": "coverage-probe",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 110,
+      "actual": [
+        "ecdh"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-055",
+      "group": "Provider helper shapes",
+      "label": "BC Ed25519 signer",
+      "source": "new org.bouncycastle.crypto.signers.Ed25519Signer();",
+      "expected": [
+        "eddsa"
+      ],
+      "forbidden": [],
+      "kind": "coverage-probe",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 112,
+      "actual": [
+        "eddsa"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-056",
+      "group": "Provider helper shapes",
+      "label": "Tink string template",
+      "source": "KeyTemplates.get(\"ECDSA_P256\");",
+      "expected": [
+        "ec-p256-policy",
+        "ecdsa"
+      ],
+      "forbidden": [],
+      "kind": "coverage-probe",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 114,
+      "actual": [
+        "ec-p256-policy",
+        "ecdsa"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-057",
+      "group": "Provider helper shapes",
+      "label": "JCA generic EdEC",
+      "source": "KeyFactory.getInstance(\"EdEC\");",
+      "expected": [
+        "eddsa"
+      ],
+      "forbidden": [],
+      "kind": "coverage-probe",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 116,
+      "actual": [],
+      "missing": [
+        "eddsa"
+      ],
+      "forbidden_matches": [],
+      "result": "FAIL"
+    },
+    {
+      "id": "ECC-058",
+      "group": "Provider helper shapes",
+      "label": "JCA generic XDH",
+      "source": "KeyAgreement.getInstance(\"XDH\");",
+      "expected": [
+        "x25519"
+      ],
+      "forbidden": [],
+      "kind": "coverage-probe",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 118,
+      "actual": [
+        "x25519"
+      ],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-059",
+      "group": "Negative control",
+      "label": "Comment only",
+      "source": "// new ECGenParameterSpec(\"secp256r1\");",
+      "expected": [],
+      "forbidden": [
+        "ec-p256-policy",
+        "ec-p256-ca",
+        "ec-curve"
+      ],
+      "kind": "negative",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 120,
+      "actual": [],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-060",
+      "group": "Negative control",
+      "label": "Hybrid group",
+      "source": "String group = \"SecP256r1MLKEM768\";",
+      "expected": [],
+      "forbidden": [
+        "ec-p256-policy",
+        "ec-p256-ca",
+        "ec-curve"
+      ],
+      "kind": "negative",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 122,
+      "actual": [],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-061",
+      "group": "Negative control",
+      "label": "PQ algorithm",
+      "source": "String sig = \"ML-DSA-65\";",
+      "expected": [],
+      "forbidden": [
+        "ec-p256-policy",
+        "ec-p256-ca",
+        "ec-curve"
+      ],
+      "kind": "negative",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 124,
+      "actual": [],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-062",
+      "group": "Negative control",
+      "label": "Similar name",
+      "source": "String label = \"P256foo\";",
+      "expected": [],
+      "forbidden": [
+        "ec-p256-policy",
+        "ec-p256-ca",
+        "ec-curve"
+      ],
+      "kind": "negative",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 126,
+      "actual": [],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-063",
+      "group": "Negative control",
+      "label": "Numeric size",
+      "source": "int bufferSize = 256;",
+      "expected": [],
+      "forbidden": [
+        "ec-p256-policy",
+        "ec-p256-ca",
+        "ec-curve"
+      ],
+      "kind": "negative",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 128,
+      "actual": [],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "ECC-064",
+      "group": "Documented limitation",
+      "label": "Split alias",
+      "source": "String curve = \"secp\" + \"256r1\";",
+      "expected": [],
+      "forbidden": [],
+      "kind": "limitation",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 130,
+      "actual": [],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "LIMITATION"
+    },
+    {
+      "id": "ECC-065",
+      "group": "Documented limitation",
+      "label": "Environment lookup",
+      "source": "String curve = System.getenv(\"CURVE_NAME\");",
+      "expected": [],
+      "forbidden": [],
+      "kind": "limitation",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 132,
+      "actual": [],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "LIMITATION"
+    },
+    {
+      "id": "ECC-066",
+      "group": "Documented limitation",
+      "label": "Opaque wrapper",
+      "source": "CryptoFacade.createKey(\"customer-profile\");",
+      "expected": [],
+      "forbidden": [],
+      "kind": "limitation",
+      "file": "pattern-fixtures/EccLibraryPatterns.java",
+      "line": 134,
+      "actual": [],
+      "missing": [],
+      "forbidden_matches": [],
+      "result": "LIMITATION"
+    }
+  ]
+}

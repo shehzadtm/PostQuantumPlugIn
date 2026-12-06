@@ -57,7 +57,7 @@ test('P-256 aliases and Critical priority across all supported source-language f
   assert.equal(data.tasks.find(t=>t.file===file&&t.rule==='ec-p256-policy').severity,'critical');
  }
  assert.match(data.rules.find(r=>r.id==='ec-p256-policy').severityBasis,/policy/);
- assert.equal(data.rulesVersion,6);
+ assert.equal(data.rulesVersion,7);
 });
 test('aliases, OID and API constants normalize without claiming CA deployment',()=>{
  const aliases=['P-256','p256','P_256','secp256r1','SECP256R1','prime256v1','nistP256','NIST_P256','1.2.840.10045.3.1.7','ES256','ECDSA_P256_SHA256_ASN1_SIGNING','NID_X9_62_prime256v1'];
