@@ -1,0 +1,266 @@
+{
+  "node": "v18.20.4",
+  "platform": "linux",
+  "results": [
+    {
+      "name": "upstream-regression",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "/usr/bin/node",
+        "--test",
+        "plugins/pqc-migrator/test/pqc.test.mjs"
+      ]
+    },
+    {
+      "name": "crypto-practices",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "/usr/bin/node",
+        "--test",
+        "plugins/pqc-migrator/test/crypto-practices.test.mjs"
+      ]
+    },
+    {
+      "name": "aead-fix-example",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "/usr/bin/node",
+        "--test",
+        "plugins/pqc-migrator/test/aead-fix.test.mjs"
+      ]
+    },
+    {
+      "name": "multilingual-scanner",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "/usr/bin/node",
+        "tests/integration.mjs"
+      ]
+    },
+    {
+      "name": "adf-ui-coverage",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "/usr/bin/node",
+        "tests/adf-ui.mjs"
+      ]
+    },
+    {
+      "name": "adf-metadata",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "/usr/bin/node",
+        "tests/adf-metadata.mjs"
+      ]
+    },
+    {
+      "name": "original-demo",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "/usr/bin/node",
+        "sample-repo/legacy-crypto.mjs"
+      ]
+    },
+    {
+      "name": "javascript-legacy",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "/usr/bin/node",
+        "language-samples/javascript/legacy/crypto.mjs"
+      ]
+    },
+    {
+      "name": "python-legacy",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "python3",
+        "language-samples/python/legacy/crypto_demo.py"
+      ]
+    },
+    {
+      "name": "java-build-legacy",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "javac",
+        "-d",
+        "/workspace/test-output/java-legacy",
+        "language-samples/java/legacy/LegacyCrypto.java"
+      ]
+    },
+    {
+      "name": "java-run-legacy",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "java",
+        "-cp",
+        "/workspace/test-output/java-legacy",
+        "LegacyCrypto"
+      ]
+    },
+    {
+      "name": "c-build-legacy",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "gcc",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "language-samples/c/legacy/digest.c",
+        "-lcrypto",
+        "-o",
+        "/workspace/test-output/c-legacy"
+      ]
+    },
+    {
+      "name": "c-run-legacy",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "/workspace/test-output/c-legacy"
+      ]
+    },
+    {
+      "name": "cpp-build-legacy",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "g++",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "language-samples/cpp/legacy/digest.cpp",
+        "-lcrypto",
+        "-o",
+        "/workspace/test-output/cpp-legacy"
+      ]
+    },
+    {
+      "name": "cpp-run-legacy",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "/workspace/test-output/cpp-legacy"
+      ]
+    },
+    {
+      "name": "csharp-legacy",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "dotnet",
+        "run",
+        "--project",
+        "language-samples/csharp/legacy/Demo.csproj"
+      ]
+    },
+    {
+      "name": "javascript-control",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "/usr/bin/node",
+        "language-samples/javascript/control/crypto.mjs"
+      ]
+    },
+    {
+      "name": "python-control",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "python3",
+        "language-samples/python/control/crypto_demo.py"
+      ]
+    },
+    {
+      "name": "java-build-control",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "javac",
+        "-d",
+        "/workspace/test-output/java-control",
+        "language-samples/java/control/CleanHash.java"
+      ]
+    },
+    {
+      "name": "java-run-control",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "java",
+        "-cp",
+        "/workspace/test-output/java-control",
+        "CleanHash"
+      ]
+    },
+    {
+      "name": "c-build-control",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "gcc",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "language-samples/c/control/digest.c",
+        "-lcrypto",
+        "-o",
+        "/workspace/test-output/c-control"
+      ]
+    },
+    {
+      "name": "c-run-control",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "/workspace/test-output/c-control"
+      ]
+    },
+    {
+      "name": "cpp-build-control",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "g++",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "language-samples/cpp/control/digest.cpp",
+        "-lcrypto",
+        "-o",
+        "/workspace/test-output/cpp-control"
+      ]
+    },
+    {
+      "name": "cpp-run-control",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "/workspace/test-output/cpp-control"
+      ]
+    },
+    {
+      "name": "csharp-control",
+      "status": "PASS",
+      "exit": 0,
+      "command": [
+        "dotnet",
+        "run",
+        "--project",
+        "language-samples/csharp/control/Demo.csproj"
+      ]
+    }
+  ]
+}

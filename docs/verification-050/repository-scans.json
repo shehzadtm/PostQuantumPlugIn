@@ -1,0 +1,98 @@
+[
+  {
+    "tasks": 0,
+    "repository": "SummitADF1221",
+    "files": 1137,
+    "observations": 0,
+    "scope": "Existing local checkout; static patterns only",
+    "revision": "ea869591302ec08f6bb346dc724ab007aef11905"
+  },
+  {
+    "tasks": 2,
+    "repository": "FusionOrderDemo_R1PS6",
+    "files": 1577,
+    "observations": 2,
+    "scope": "Existing local checkout; static patterns only",
+    "revision": "1d71a85ab085213ea557723322b8cdb852987826"
+  },
+  {
+    "tasks": 0,
+    "repository": "SalesAssist",
+    "files": 222,
+    "observations": 0,
+    "scope": "Existing local checkout; static patterns only",
+    "revision": "0b7e31788dd2964a9ceeb5100665cc8fe21b67aa"
+  },
+  {
+    "tasks": 0,
+    "repository": "BookStoreApplication",
+    "files": 153,
+    "observations": 0,
+    "scope": "Existing local checkout; static patterns only",
+    "revision": "2b7b8348c067e5ddb19ff55c515603c59d6fc9cb"
+  },
+  {
+    "tasks": 0,
+    "repository": "AdfAuctionWebApp",
+    "files": 187,
+    "observations": 0,
+    "scope": "Existing local checkout; static patterns only",
+    "revision": "98882590eb230819f9ef748171488727834cf580"
+  },
+  {
+    "tasks": 0,
+    "repository": "HR-Portal",
+    "files": 78,
+    "observations": 0,
+    "scope": "Existing local checkout; static patterns only",
+    "revision": "9b4b295aa6800b2df8a8bd0ddd2cd4fb7bdd994e"
+  },
+  {
+    "tasks": 0,
+    "repository": "adf-samples-security",
+    "files": 226,
+    "observations": 0,
+    "scope": "Existing local checkout; static patterns only",
+    "revision": "acb2fe10ad971a1fa602818c8def1bb73406476c"
+  },
+  {
+    "tasks": 0,
+    "repository": "adf-leilaoweb",
+    "files": 65,
+    "observations": 0,
+    "scope": "Existing local checkout; static patterns only",
+    "revision": "ced189dd94bb14058763d347658677d905807be5"
+  },
+  {
+    "tasks": 0,
+    "repository": "adf-spring-security",
+    "files": 31,
+    "observations": 0,
+    "scope": "Existing local checkout; static patterns only",
+    "revision": "7718fd8f0362f36a240a69167e30b6cd14378bd3"
+  },
+  {
+    "tasks": 0,
+    "repository": "jdev11g-security",
+    "files": 21,
+    "observations": 0,
+    "scope": "Existing local checkout; static patterns only",
+    "revision": "2aecd51c9595b47ea24cb74712146dd83fcc75ce"
+  },
+  {
+    "tasks": 0,
+    "repository": "apps-cloud-ui-kit",
+    "files": 179,
+    "observations": 0,
+    "scope": "Existing local checkout; static patterns only",
+    "revision": "1df776531d0e75a87371358db8e6ffa9c63aa77d"
+  },
+  {
+    "tasks": 13,
+    "repository": "Webcenter",
+    "files": 9,
+    "observations": 21,
+    "scope": "Existing local checkout; static patterns only",
+    "revision": "c3dd18ca67abe1433a1ec318ce5b3fb0aa3ca4e5"
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": 47602894641,
+    "name": "Generic crypto and report release gates",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "27f90483229fecf0609b56ea0265fcc626c7890c",
+    "html_url": "https://github.com/shehzadtm/PostQuantumPlugIn/actions/runs/47602894641"
+  },
+  {
+    "id": 47602894671,
+    "name": "ADF review and report validation",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "27f90483229fecf0609b56ea0265fcc626c7890c",
+    "html_url": "https://github.com/shehzadtm/PostQuantumPlugIn/actions/runs/47602894671"
+  },
+  {
+    "id": 47602894663,
+    "name": "PQC plugin validation",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "27f90483229fecf0609b56ea0265fcc626c7890c",
+    "html_url": "https://github.com/shehzadtm/PostQuantumPlugIn/actions/runs/47602894663"
+  },
+  {
+    "id": 47602894674,
+    "name": "Report format and content integrity",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "27f90483229fecf0609b56ea0265fcc626c7890c",
+    "html_url": "https://github.com/shehzadtm/PostQuantumPlugIn/actions/runs/47602894674"
+  }
+]
